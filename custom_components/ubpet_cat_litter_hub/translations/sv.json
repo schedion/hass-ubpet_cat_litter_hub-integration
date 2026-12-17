@@ -43,7 +43,7 @@
       "account_not_found": "Servern känner inte igen detta konto under någon känd appprofil. Kontrollera kontots region och land. Konton från regionala appvarianter (t.ex. UPET-NA, UPET-ASIA eller appen för Kina) kan behöva ett eget app-ID och en egen server under de avancerade inställningarna.",
       "app_rejected": "Servern godkänner inte den här appprofilen. Välj en annan leverantör eller region, eller kontrollera app-ID:t under avancerade inställningar.",
       "invalid_app_id": "App-ID:t får endast innehålla bokstäver, siffror, - och _.",
-      "invalid_server_url": "Ange en HTTPS-serveradress utan sökväg, till exempel https://apis.example.com."
+      "invalid_server_url": "Ange en HTTPS-serveradress utan sökväg."
     },
     "abort": {
       "already_configured": "Det här molnkontot är redan konfigurerat.",

@@ -43,7 +43,7 @@
       "account_not_found": "Serveren genkender ikke denne konto under nogen kendt app-profil. Kontroller kontoens region og land. Konti fra regionale app-varianter (f.eks. UPET-NA, UPET-ASIA eller appen til det kinesiske fastland) kan kræve deres eget app-ID og deres egen server under de avancerede indstillinger.",
       "app_rejected": "Serveren accepterer ikke denne app-profil. Vælg en anden udbyder eller region, eller tjek app-ID’et under de avancerede indstillinger.",
       "invalid_app_id": "App-ID’et må kun indeholde bogstaver, tal, - og _.",
-      "invalid_server_url": "Indtast en HTTPS-serveradresse uden sti, f.eks. https://apis.example.com."
+      "invalid_server_url": "Indtast en HTTPS-serveradresse uden sti."
     },
     "abort": {
       "already_configured": "Denne skykonto er allerede konfigureret.",

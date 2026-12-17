@@ -43,7 +43,7 @@
       "account_not_found": "The server does not know this account under any known app profile. Check the account region and country. Accounts from regional app variants (such as UPET-NA, UPET-ASIA or the mainland China app) may need their own app ID and server under advanced options.",
       "app_rejected": "The server does not accept this app profile. Choose another provider or region, or check the app ID under advanced options.",
       "invalid_app_id": "The app ID may only contain letters, digits, - and _.",
-      "invalid_server_url": "Enter an HTTPS server address without a path, for example https://apis.example.com."
+      "invalid_server_url": "Enter an HTTPS server address without a path."
     },
     "abort": {
       "already_configured": "This cloud account is already configured.",

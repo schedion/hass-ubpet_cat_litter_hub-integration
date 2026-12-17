@@ -43,7 +43,7 @@
       "account_not_found": "Sunucu, bu hesabı bilinen hiçbir uygulama profili altında tanımıyor. Hesabın bölgesini ve ülkesini kontrol edin. Bölgesel uygulama sürümlerine ait hesaplar (örneğin UPET-NA, UPET-ASIA veya Çin anakarası uygulaması gibi) için, gelişmiş seçenekler altında kendi uygulama kimliği ve sunucusu gerekebilir.",
       "app_rejected": "Sunucu bu uygulama profilini kabul etmiyor. Başka bir sağlayıcı veya bölge seçin ya da gelişmiş seçenekler altındaki uygulama kimliğini kontrol edin.",
       "invalid_app_id": "Uygulama kimliği yalnızca harfler, rakamlar, - ve _ karakterlerini içerebilir.",
-      "invalid_server_url": "Yol bilgisi içermeyen bir HTTPS sunucu adresi girin; örneğin, https://apis.example.com."
+      "invalid_server_url": "Yol bilgisi içermeyen bir HTTPS sunucu adresi girin."
     },
     "abort": {
       "already_configured": "Bu bulut hesabı zaten yapılandırılmış.",

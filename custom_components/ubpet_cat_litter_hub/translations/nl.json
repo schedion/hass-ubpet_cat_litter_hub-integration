@@ -43,7 +43,7 @@
       "account_not_found": "De server herkent dit account niet onder een van de bekende app-profielen. Controleer de regio en het land van het account. Voor accounts van regionale app-varianten (zoals UPET-NA, UPET-ASIA of de app voor het Chinese vasteland) is mogelijk een eigen app-ID en server nodig onder de geavanceerde opties.",
       "app_rejected": "De server accepteert dit app-profiel niet. Kies een andere aanbieder of regio, of controleer de app-ID onder de geavanceerde opties.",
       "invalid_app_id": "De app-ID mag alleen letters, cijfers, - en _ bevatten.",
-      "invalid_server_url": "Voer een HTTPS-serveradres in zonder pad, bijvoorbeeld https://apis.example.com."
+      "invalid_server_url": "Voer een HTTPS-serveradres in zonder pad."
     },
     "abort": {
       "already_configured": "Dit cloudaccount is al ingesteld.",
