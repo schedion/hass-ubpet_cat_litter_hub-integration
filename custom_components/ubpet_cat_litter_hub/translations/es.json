@@ -43,7 +43,7 @@
       "account_not_found": "El servidor no reconoce esta cuenta en ningún perfil de aplicación conocido. Comprueba la región y el país de la cuenta. Es posible que las cuentas de variantes regionales de la aplicación (como UPET-NA, UPET-ASIA o la aplicación de China continental) necesiten su propio ID de aplicación y servidor en las opciones avanzadas.",
       "app_rejected": "El servidor no acepta este perfil de aplicación. Elige otro proveedor o región, o comprueba el ID de la aplicación en las opciones avanzadas.",
       "invalid_app_id": "El ID de la aplicación solo puede contener letras, números, el signo «-» y el carácter «_».",
-      "invalid_server_url": "Introduce una dirección de servidor HTTPS sin ruta, por ejemplo, https://apis.example.com."
+      "invalid_server_url": "Introduce una dirección de servidor HTTPS sin ruta."
     },
     "abort": {
       "already_configured": "Esta cuenta en la nube ya está configurada.",

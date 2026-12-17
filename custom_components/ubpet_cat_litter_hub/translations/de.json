@@ -43,7 +43,7 @@
       "account_not_found": "Der Server kennt dieses Konto unter keinem bekannten App-Profil. Kontoregion und Land prüfen. Konten aus regionalen App-Varianten (z. B. UPET-NA, UPET-ASIA oder die App für Festlandchina) brauchen eventuell eine eigene App-ID und einen eigenen Server in den erweiterten Optionen.",
       "app_rejected": "Der Server akzeptiert dieses App-Profil nicht. Anderen Anbieter oder andere Region wählen oder die App-ID in den erweiterten Optionen prüfen.",
       "invalid_app_id": "Die App-ID darf nur Buchstaben, Ziffern, - und _ enthalten.",
-      "invalid_server_url": "HTTPS-Serveradresse ohne Pfad eingeben, z. B. https://apis.example.com."
+      "invalid_server_url": "HTTPS-Serveradresse ohne Pfad eingeben."
     },
     "abort": {
       "already_configured": "Dieses Cloudkonto ist bereits eingerichtet.",

@@ -43,7 +43,7 @@
       "account_not_found": "服务器在任何已知的应用配置文件中均未识别到该账户。请检查该账户的地区和国家。来自区域性应用版本（例如 UPET-NA、UPET-ASIA 或中国大陆版应用）的账户，可能需要在“高级选项”中设置专属的应用 ID 和服务器。",
       "app_rejected": "服务器不接受此应用配置文件。请选择其他提供商或地区，或在“高级选项”中检查应用 ID。",
       "invalid_app_id": "应用 ID 只能包含字母、数字、- 和 _。",
-      "invalid_server_url": "请输入不带路径的 HTTPS 服务器地址，例如 https://apis.example.com。"
+      "invalid_server_url": "请输入不带路径的 HTTPS 服务器地址。"
     },
     "abort": {
       "already_configured": "此云账户已配置。",

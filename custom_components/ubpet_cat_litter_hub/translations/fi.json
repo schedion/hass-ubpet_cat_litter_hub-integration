@@ -43,7 +43,7 @@
       "account_not_found": "Palvelin ei tunnista tätä tiliä minkään tunnetun sovellusprofiilin alla. Tarkista tilin alue ja maa. Alueellisista sovellusversioista (kuten UPET-NA, UPET-ASIA tai Manner-Kiinan sovellus) peräisin olevat tilit saattavat tarvita oman sovellus-ID:n ja palvelimen lisäasetuksissa.",
       "app_rejected": "Palvelin ei hyväksy tätä sovellusprofiilia. Valitse toinen palveluntarjoaja tai alue tai tarkista sovelluksen tunnus lisäasetuksista.",
       "invalid_app_id": "Sovellustunnus saa sisältää vain kirjaimia, numeroita sekä merkkejä - ja _.",
-      "invalid_server_url": "Syötä HTTPS-palvelimen osoite ilman polkua, esimerkiksi https://apis.example.com."
+      "invalid_server_url": "Syötä HTTPS-palvelimen osoite ilman polkua."
     },
     "abort": {
       "already_configured": "Tämä pilvitili on jo määritetty.",
