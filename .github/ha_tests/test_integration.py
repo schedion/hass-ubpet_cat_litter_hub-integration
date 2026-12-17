@@ -35,6 +35,11 @@ COMPONENT = Path(__file__).resolve().parents[2] / "custom_components/ubpet_cat_l
 NOW = datetime(2026, 11, 2, 20, tzinfo=UTC)
 
 
+def accept_login(data, alternatives=()):
+    """Stand-in for ``connect``: the server accepts the selected profile without devices."""
+    return data, []
+
+
 def visit(identity, minutes=0, cat=7, duration=57):
     return {
         "recordId": identity,
@@ -360,7 +365,7 @@ async def test_duplicate_account_is_rejected_before_network_login(coordinator):
     flow = UbpetConfigFlow()
     flow.hass = coordinator.hass
     flow._async_current_entries = MagicMock(return_value=[existing])
-    with patch("custom_components.ubpet_cat_litter_hub.config_flow._validate") as validate:
+    with patch("custom_components.ubpet_cat_litter_hub.config_flow.connect") as validate:
         result = await flow.async_step_account(
             {"country": "DE", "region": "eu", "username": " TEST@example.test ", "password": "x", "app_key": "test-key"}
         )
@@ -379,7 +384,7 @@ async def test_same_email_at_different_providers_creates_independent_entry(coord
     flow._async_current_entries = MagicMock(return_value=[existing])
     flow.async_set_unique_id = AsyncMock()
     flow._abort_if_unique_id_configured = MagicMock()
-    with patch("custom_components.ubpet_cat_litter_hub.config_flow._validate", return_value=[]):
+    with patch("custom_components.ubpet_cat_litter_hub.config_flow.connect", side_effect=accept_login):
         result = await flow.async_step_account(
             {"country": "DE", "region": "eu", "username": "test@example.test", "password": " x ", "app_key": "test-key"}
         )
@@ -395,7 +400,7 @@ async def test_new_app_setup_uses_the_predefined_profile_without_key_input(coord
     flow.async_set_unique_id = AsyncMock()
     flow._abort_if_unique_id_configured = MagicMock()
     with (
-        patch("custom_components.ubpet_cat_litter_hub.config_flow._validate", return_value=[]) as validate,
+        patch("custom_components.ubpet_cat_litter_hub.config_flow.connect", side_effect=accept_login) as validate,
     ):
         result = await flow.async_step_account(
             {"country": "DE", "region": "eu", "username": "test@example.test", "password": "pw"}
@@ -415,7 +420,7 @@ async def test_new_provider_account_uses_only_the_user_supplied_key(coordinator,
     flow.context = {**flow.context, "show_advanced_options": True}
     form = await flow.async_step_account()
     assert "app_key" in {field.schema for field in form["data_schema"].schema}
-    with patch("custom_components.ubpet_cat_litter_hub.config_flow._validate", return_value=[]):
+    with patch("custom_components.ubpet_cat_litter_hub.config_flow.connect", side_effect=accept_login):
         result = await flow.async_step_account(
             {"country": "DE", "region": region, "username": "test@example.test", "password": "pw", "app_key": "own-key"}
         )
@@ -435,7 +440,7 @@ async def test_reconfiguration_keeps_saved_key_only_for_the_existing_app_region(
     }
     fields = {"country": "DE", "region": "na", "username": "test@example.test", "password": "pw"}
     with (
-        patch("custom_components.ubpet_cat_litter_hub.config_flow._validate", return_value=[]),
+        patch("custom_components.ubpet_cat_litter_hub.config_flow.connect", side_effect=accept_login),
     ):
         result, errors = await flow._async_submit(fields, old)
     assert errors == {} and result["type"] == "create_entry"
@@ -443,7 +448,7 @@ async def test_reconfiguration_keeps_saved_key_only_for_the_existing_app_region(
     flow.async_set_unique_id = AsyncMock()
     flow._abort_if_unique_id_configured = MagicMock()
     with (
-        patch("custom_components.ubpet_cat_litter_hub.config_flow._validate", return_value=[]),
+        patch("custom_components.ubpet_cat_litter_hub.config_flow.connect", side_effect=accept_login),
     ):
         result, errors = await flow._async_submit({**fields, "region": "eu"}, old)
     assert errors == {}

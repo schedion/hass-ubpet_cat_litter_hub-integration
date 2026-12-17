@@ -27,7 +27,9 @@
           "country": "Kontoland (app)",
           "username": "Konto",
           "password": "Lösenord",
-          "app_key": "App signing key"
+          "app_key": "App signing key",
+          "app_id": "App-ID (avancerat)",
+          "server_url": "Server-URL (avancerat)"
         }
       }
     },
@@ -37,7 +39,11 @@
       "invalid_auth": "Inloggningen avvisades. Kontrollera app/leverantör, kontoregion, land och lösenord. En felaktig region visas också som fel lösenord.",
       "cannot_connect": "Leverantören kunde inte nås. Försök igen senare.",
       "missing_devices": "De nya inställningarna returnerar inte alla tidigare anslutna kattlådor. Kontrollera kontoregionen.",
-      "account_changed": "Skapa en ny konfigurationspost för ett annat konto."
+      "account_changed": "Skapa en ny konfigurationspost för ett annat konto.",
+      "account_not_found": "Servern känner inte igen detta konto under någon känd appprofil. Kontrollera kontots region och land. Konton från regionala appvarianter (t.ex. UPET-NA, UPET-ASIA eller appen för Kina) kan behöva ett eget app-ID och en egen server under de avancerade inställningarna.",
+      "app_rejected": "Servern godkänner inte den här appprofilen. Välj en annan leverantör eller region, eller kontrollera app-ID:t under avancerade inställningar.",
+      "invalid_app_id": "App-ID:t får endast innehålla bokstäver, siffror, - och _.",
+      "invalid_server_url": "Ange en HTTPS-serveradress utan sökväg, till exempel https://apis.example.com."
     },
     "abort": {
       "already_configured": "Det här molnkontot är redan konfigurerat.",

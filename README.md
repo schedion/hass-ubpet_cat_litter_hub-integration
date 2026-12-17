@@ -80,6 +80,12 @@ The former standalone `robotail` domain is not rewritten automatically; create a
 
 The integration **does not try credentials on different servers automatically**: a wrong region gives the same answer as a wrong password, and every failed attempt counts. If the login fails, first compare app, account region and account country. After a clear password rejection, further automatic login attempts of that client are stopped.
 
+On the **selected server**, the first login does try the other known app profiles, but only while the server answers "no such account" or "app not accepted". Regional app variants keep their accounts under their own app ID; any password rejection ends the search immediately. Accounts registered with a **phone number** are additionally tried with the international dialing code (`86` instead of `CN`) and the number without a typed `+86` prefix, as the mainland China app does.
+
+**Regional app variants without a bundled profile** (for example UPET-NA, UPET-ASIA or AIR宠物) can be entered by hand: enable *Advanced mode* in your Home Assistant user profile, then the account form shows **App ID**, **Server URL** and **App signing key**. A known app ID keeps its predefined key, so pairing it with another server only needs the URL. The error message tells apart an unknown account, a rejected app profile and a rejected password.
+
+Other UBTECH products on the same account (such as a robot vacuum) are recognised because the litter box service refuses them, and they are left out. They appear under `other_devices` in the diagnostics. Connection or server errors never hide a litter box.
+
 The vendor partly allows only one session per account. When another login takes the session over, the integration backs off with a growing delay and also pauses REST logins. A separate account shared by the owner can help; some settings still require owner rights.
 
 ## Dashboard cards

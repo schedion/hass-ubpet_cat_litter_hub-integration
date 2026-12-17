@@ -14,6 +14,9 @@ CONF_REGION = "region"
 CONF_COUNTRY = "country"
 CONF_AREA_CODE = "area_code"
 CONF_LEGACY_ENTRY_ID = "legacy_entry_id"
+# Advanced setup fields for app variants without a bundled profile.
+CONF_APP_ID = "app_id"
+CONF_SERVER_URL = "server_url"
 # Fields handed one-to-one to the REST client.
 CLIENT_KEYS = ("account", "password", "app_key", "device_id", "base_url", "app_id", "product")
 

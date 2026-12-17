@@ -27,7 +27,9 @@
           "country": "账户国家/地区（应用）",
           "username": "账户",
           "password": "密码",
-          "app_key": "App signing key"
+          "app_key": "App signing key",
+          "app_id": "应用 ID（高级）",
+          "server_url": "服务器 URL（高级）"
         }
       }
     },
@@ -37,7 +39,11 @@
       "invalid_auth": "登录被拒绝。请检查应用/提供商、账户区域、国家/地区和密码。区域错误同样会显示为密码错误。",
       "cannot_connect": "无法连接到提供商。请稍后再试。",
       "missing_devices": "新设置没有返回之前连接的所有猫砂盆。请检查账户区域。",
-      "account_changed": "其他账户请创建另一个配置条目。"
+      "account_changed": "其他账户请创建另一个配置条目。",
+      "account_not_found": "服务器在任何已知的应用配置文件中均未识别到该账户。请检查该账户的地区和国家。来自区域性应用版本（例如 UPET-NA、UPET-ASIA 或中国大陆版应用）的账户，可能需要在“高级选项”中设置专属的应用 ID 和服务器。",
+      "app_rejected": "服务器不接受此应用配置文件。请选择其他提供商或地区，或在“高级选项”中检查应用 ID。",
+      "invalid_app_id": "应用 ID 只能包含字母、数字、- 和 _。",
+      "invalid_server_url": "请输入不带路径的 HTTPS 服务器地址，例如 https://apis.example.com。"
     },
     "abort": {
       "already_configured": "此云账户已配置。",

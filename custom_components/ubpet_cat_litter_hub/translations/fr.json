@@ -27,7 +27,9 @@
           "country": "Pays du compte (application)",
           "username": "Compte",
           "password": "Mot de passe",
-          "app_key": "App signing key"
+          "app_key": "App signing key",
+          "app_id": "ID d'application (avancé)",
+          "server_url": "URL du serveur (avancé)"
         }
       }
     },
@@ -37,7 +39,11 @@
       "invalid_auth": "Connexion refusée. Vérifiez l'application/le fournisseur, la région du compte, le pays et le mot de passe. Une mauvaise région apparaît aussi comme un mauvais mot de passe.",
       "cannot_connect": "Le fournisseur est injoignable. Réessayez plus tard.",
       "missing_devices": "Les nouveaux réglages ne renvoient pas tous les bacs déjà connectés. Vérifiez la région du compte.",
-      "account_changed": "Créez une autre entrée de configuration pour un autre compte."
+      "account_changed": "Créez une autre entrée de configuration pour un autre compte.",
+      "account_not_found": "Le serveur ne reconnaît pas ce compte dans aucun profil d'application connu. Vérifiez la région et le pays associés au compte. Les comptes issus de variantes régionales de l'application (telles que UPET-NA, UPET-ASIA ou l'application pour la Chine continentale) peuvent nécessiter un identifiant d'application et un serveur spécifiques, à configurer dans les options avancées.",
+      "app_rejected": "Le serveur n'accepte pas ce profil d'application. Choisissez un autre fournisseur ou une autre région, ou vérifiez l'identifiant de l'application dans les options avancées.",
+      "invalid_app_id": "L'identifiant de l'application ne doit contenir que des lettres, des chiffres, le signe « - » et le caractère « _ ».",
+      "invalid_server_url": "Saisissez l'adresse d'un serveur HTTPS sans chemin d'accès, par exemple https://apis.example.com."
     },
     "abort": {
       "already_configured": "Ce compte cloud est déjà configuré.",

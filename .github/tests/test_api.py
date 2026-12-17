@@ -249,3 +249,94 @@ def test_diagnostics_hide_identifiers_but_keep_firmware():
     assert {clean[k] for k in ("account", "password", "device_id")} == {"REDACTED"}
     assert clean["config"] == {"wifiName": "REDACTED", "gmtTimeZone": "GMT+03:00", "firmwareVersion": "v1"}
     assert clean["cats"] == [{"nickname": "REDACTED", "icon": "REDACTED"}]
+
+
+def test_unknown_account_for_every_type_is_reported_as_not_found(client, server):
+    calls, replies = server
+    replies.extend([(400, {"code": 2004})] * 3)
+    with pytest.raises(http.UbpetAccountNotFoundError):
+        client.login()
+    assert len(calls) == 3
+    with pytest.raises(http.UbpetAccountNotFoundError):
+        client.login()
+    assert len(calls) == 3, "a rejected account must not be retried automatically"
+
+
+def test_rejected_app_profile_stops_after_one_request(client, server):
+    calls, replies = server
+    replies.append((400, {"code": 2013}))
+    with pytest.raises(http.UbpetAppRejectedError):
+        client.login()
+    assert len(calls) == 1
+
+
+def test_wrong_password_is_not_reported_as_unknown_account(client, server):
+    calls, replies = server
+    replies.extend([(400, {"code": 2004}), (400, {"code": 2002})])
+    with pytest.raises(http.UbpetAuthenticationError) as rejected:
+        client.login()
+    assert not isinstance(rejected.value, http.UbpetAccountNotFoundError)
+    assert len(calls) == 2
+
+
+def test_phone_account_retries_with_the_international_dialing_code(client, server):
+    calls, replies = server
+    client.account, client.area_code = "+86 138-0013-8000", "CN"
+    replies.extend([(400, {"code": 2004}), (400, {"code": 2004}), (400, {"code": 1009}), (200, session())])
+    assert client.login().token == "first"
+    assert [(call[2]["account"], call[2]["areaCode"]) for call in calls] == [
+        ("+86 138-0013-8000", "CN"), ("+86 138-0013-8000", "CN"), ("+86 138-0013-8000", "CN"),
+        ("13800138000", "86"),
+    ]
+    assert (client.account, client.area_code) == ("13800138000", "86")
+
+
+def dashboard_client(client, monkeypatch, refused=(), failure=None):
+    """Two devices on one account; the litter box service answers only for the box."""
+    client.auth = api.UbpetAuth("token", None, None, 42)
+    counted = []
+    monkeypatch.setattr(client, "get_devices", lambda: [
+        {"serialNumber": "box", "deviceName": "Box"}, {"serialNumber": "vacuum", "deviceName": "V10"},
+    ])
+    for method in ("get_deodorant_status", "get_device_online", "get_box_records", "get_capabilities"):
+        monkeypatch.setattr(client, method, lambda *_: {})
+    monkeypatch.setattr(client, "get_cats", lambda: [])
+
+    def litter_box_service(serial, *_):
+        counted.append(serial)
+        if serial in refused:
+            raise failure or api.UbpetApiError(400, {"code": 4001})
+        return {"wifiName": "fixture"}
+
+    monkeypatch.setattr(client, "get_all_config", litter_box_service)
+    monkeypatch.setattr(client, "get_box_use_times", litter_box_service)
+    return counted
+
+
+def test_other_products_on_the_account_are_set_aside(client, monkeypatch):
+    counted = dashboard_client(client, monkeypatch, refused={"vacuum"})
+    state = client.get_dashboard()
+    assert list(state["devices"]) == ["box"]
+    assert state["other_devices"] == [{"serialNumber": "vacuum", "deviceName": "V10"}]
+    counted.clear()
+    client.get_dashboard()
+    assert "vacuum" not in counted, "a set-aside product is not probed again"
+
+
+@pytest.mark.parametrize("failure", [
+    api.UbpetApiError(500, {"code": 1}),
+    api.UbpetApiError(200, {"code": "invalid_response_shape"}),
+    OSError("timeout"),
+])
+def test_unclear_failures_never_hide_a_device(client, monkeypatch, failure):
+    dashboard_client(client, monkeypatch, refused={"vacuum"}, failure=failure)
+    assert set(client.get_dashboard()["devices"]) == {"box", "vacuum"}
+
+
+def test_a_confirmed_box_stays_when_the_service_later_refuses_it(client, monkeypatch):
+    dashboard_client(client, monkeypatch)
+    client.get_dashboard()
+    dashboard_client(client, monkeypatch, refused={"box", "vacuum"})
+    state = client.get_dashboard()
+    assert set(state["devices"]) == {"box", "vacuum"}
+    assert state["other_devices"] == []

@@ -27,7 +27,9 @@
           "country": "País da conta (aplicativo)",
           "username": "Conta",
           "password": "Senha",
-          "app_key": "App signing key"
+          "app_key": "App signing key",
+          "app_id": "ID do aplicativo (avançado)",
+          "server_url": "URL do servidor (avançado)"
         }
       }
     },
@@ -37,7 +39,11 @@
       "invalid_auth": "Login recusado. Verifique o aplicativo/provedor, a região da conta, o país e a senha. Uma região errada também aparece como senha errada.",
       "cannot_connect": "Não foi possível entrar em contato com o provedor. Tente novamente mais tarde.",
       "missing_devices": "As novas configurações não devolvem todas as caixas de areia conectadas anteriormente. Verifique a região da conta.",
-      "account_changed": "Crie outra entrada de configuração para uma conta diferente."
+      "account_changed": "Crie outra entrada de configuração para uma conta diferente.",
+      "account_not_found": "O servidor não reconhece essa conta em nenhum perfil de aplicativo conhecido. Verifique a região e o país da conta. Contas de variantes regionais do aplicativo (como UPET-NA, UPET-ASIA ou o aplicativo da China continental) podem precisar de um ID de aplicativo e de um servidor próprios nas opções avançadas.",
+      "app_rejected": "O servidor não aceita este perfil de aplicativo. Escolha outro provedor ou região, ou verifique o ID do aplicativo nas opções avançadas.",
+      "invalid_app_id": "O ID do aplicativo só pode conter letras, dígitos, - e _.",
+      "invalid_server_url": "Digite um endereço de servidor HTTPS sem caminho, por exemplo, https://apis.example.com."
     },
     "abort": {
       "already_configured": "Esta conta na nuvem já está configurada.",

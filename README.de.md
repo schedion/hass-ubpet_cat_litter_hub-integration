@@ -63,6 +63,12 @@ Die frühere eigenständige `robotail`-Domain wird nicht automatisch umgeschrieb
 
 Die Integration probiert Zugangsdaten **nicht automatisch an verschiedenen Servern** aus: Eine falsche Region liefert dieselbe Antwort wie ein falsches Passwort, und jeder Fehlversuch zählt. Scheitert die Anmeldung, zuerst App, Kontoregion und Kontoland vergleichen. Nach eindeutiger Passwortablehnung werden weitere automatische Anmeldeversuche für diesen Client gestoppt.
 
+Auf dem **gewählten Server** probiert die erste Anmeldung die anderen bekannten App-Profile durch, aber nur solange der Server „Konto existiert nicht“ oder „App nicht zugelassen“ antwortet. Regionale App-Varianten führen ihre Konten unter eigener App-ID; jede Passwortablehnung beendet die Suche sofort. Konten mit **Telefonnummer** werden zusätzlich mit internationaler Vorwahl (`86` statt `CN`) und der Nummer ohne eingetipptes `+86` versucht, so wie es die App für Festlandchina macht.
+
+**Regionale App-Varianten ohne mitgeliefertes Profil** (z. B. UPET-NA, UPET-ASIA oder AIR宠物) lassen sich von Hand eintragen: Im Home-Assistant-Benutzerprofil den *Erweiterten Modus* aktivieren, dann zeigt das Kontoformular **App-ID**, **Server-URL** und **App-Signaturschlüssel**. Eine bekannte App-ID behält ihren vordefinierten Schlüssel; für einen anderen Server reicht dann die URL. Die Fehlermeldung unterscheidet unbekanntes Konto, abgelehntes App-Profil und abgelehntes Passwort.
+
+Andere UBTECH-Produkte im selben Konto (z. B. ein Saugroboter) erkennt die Integration daran, dass der Katzenklo-Dienst sie ablehnt, und lässt sie weg. Sie stehen in der Diagnose unter `other_devices`. Verbindungs- oder Serverfehler blenden nie ein Katzenklo aus.
+
 Der Hersteller erlaubt teilweise nur eine Sitzung pro Konto. Bei einer Verdrängung durch eine andere Anmeldung tritt die Integration mit wachsender Wartezeit zurück und pausiert auch REST-Anmeldungen. Ein separates, vom Besitzer freigegebenes Konto kann helfen; einige Einstellungen verlangen trotzdem Besitzerrechte.
 
 ## Dashboard-Karten

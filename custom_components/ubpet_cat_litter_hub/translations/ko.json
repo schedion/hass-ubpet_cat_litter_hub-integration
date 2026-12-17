@@ -27,7 +27,9 @@
           "country": "계정 국가(앱)",
           "username": "계정",
           "password": "비밀번호",
-          "app_key": "App signing key"
+          "app_key": "App signing key",
+          "app_id": "앱 ID (고급)",
+          "server_url": "서버 URL (고급)"
         }
       }
     },
@@ -37,7 +39,11 @@
       "invalid_auth": "로그인이 거부되었습니다. 앱/제공업체, 계정 지역, 국가, 비밀번호를 확인하세요. 지역이 틀려도 비밀번호 오류로 표시됩니다.",
       "cannot_connect": "제공업체에 연결할 수 없습니다. 나중에 다시 시도하세요.",
       "missing_devices": "새 설정에서는 이전에 연결된 모든 화장실이 반환되지 않습니다. 계정 지역을 확인하세요.",
-      "account_changed": "다른 계정에는 별도의 구성 항목을 만드세요."
+      "account_changed": "다른 계정에는 별도의 구성 항목을 만드세요.",
+      "account_not_found": "서버는 알려진 앱 프로필 중 어느 곳에서도 이 계정을 인식하지 못합니다. 계정의 지역 및 국가를 확인해 주세요. 지역별 앱 버전(예: UPET-NA, UPET-ASIA 또는 중국 본토용 앱)의 계정은 고급 옵션에서 별도의 앱 ID와 서버를 지정해야 할 수 있습니다.",
+      "app_rejected": "서버에서 이 앱 프로필을 허용하지 않습니다. 다른 제공업체나 지역을 선택하거나, 고급 옵션에서 앱 ID를 확인해 주세요.",
+      "invalid_app_id": "앱 ID에는 영문자, 숫자, ‘-’ 및 ‘_’만 포함될 수 있습니다.",
+      "invalid_server_url": "경로 없이 HTTPS 서버 주소를 입력하십시오(예: https://apis.example.com)."
     },
     "abort": {
       "already_configured": "이 클라우드 계정은 이미 구성되어 있습니다.",

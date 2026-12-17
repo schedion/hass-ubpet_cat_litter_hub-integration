@@ -27,7 +27,9 @@
           "country": "Kraj konta (aplikacja)",
           "username": "Konto",
           "password": "Hasło",
-          "app_key": "App signing key"
+          "app_key": "App signing key",
+          "app_id": "Identyfikator aplikacji (zaawansowane)",
+          "server_url": "Adres URL serwera (zaawansowane)"
         }
       }
     },
@@ -37,7 +39,11 @@
       "invalid_auth": "Logowanie odrzucone. Sprawdź aplikację/dostawcę, region konta, kraj i hasło. Zły region objawia się także jako złe hasło.",
       "cannot_connect": "Nie można połączyć się z dostawcą. Spróbuj ponownie później.",
       "missing_devices": "Nowe ustawienia nie zwracają wszystkich wcześniej połączonych kuwet. Sprawdź region konta.",
-      "account_changed": "Utwórz kolejny wpis konfiguracji dla innego konta."
+      "account_changed": "Utwórz kolejny wpis konfiguracji dla innego konta.",
+      "account_not_found": "Serwer nie rozpoznaje tego konta w żadnym znanym profilu aplikacji. Sprawdź region i kraj konta. Konta z regionalnych wersji aplikacji (takich jak UPET-NA, UPET-ASIA lub aplikacja dla Chin kontynentalnych) mogą wymagać podania własnego identyfikatora aplikacji i serwera w opcjach zaawansowanych.",
+      "app_rejected": "Serwer nie akceptuje tego profilu aplikacji. Wybierz innego dostawcę lub region albo sprawdź identyfikator aplikacji w opcjach zaawansowanych.",
+      "invalid_app_id": "Identyfikator aplikacji może zawierać wyłącznie litery, cyfry, znak „-” oraz „_”.",
+      "invalid_server_url": "Wprowadź adres serwera HTTPS bez ścieżki, na przykład https://apis.example.com."
     },
     "abort": {
       "already_configured": "To konto w chmurze jest już skonfigurowane.",
