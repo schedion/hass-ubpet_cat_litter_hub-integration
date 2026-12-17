@@ -27,7 +27,9 @@
           "country": "帳號國家/地區（App）",
           "username": "帳號",
           "password": "密碼",
-          "app_key": "App signing key"
+          "app_key": "App signing key",
+          "app_id": "應用程式 ID（進階）",
+          "server_url": "伺服器網址（進階）"
         }
       }
     },
@@ -37,7 +39,11 @@
       "invalid_auth": "登入遭拒。請檢查 App/供應商、帳號區域、國家/地區與密碼。區域錯誤同樣會顯示為密碼錯誤。",
       "cannot_connect": "無法連線至供應商。請稍後再試。",
       "missing_devices": "新設定並未傳回先前連線的所有貓砂盆。請檢查帳號區域。",
-      "account_changed": "其他帳號請另外建立設定項目。"
+      "account_changed": "其他帳號請另外建立設定項目。",
+      "account_not_found": "伺服器在任何已知的應用程式設定檔中均未找到此帳號。請檢查該帳號的地區與國家。來自區域性應用程式版本（例如 UPET-NA、UPET-ASIA 或中國大陸版應用程式）的帳號，可能需要在「進階選項」中設定專屬的應用程式 ID 和伺服器。",
+      "app_rejected": "伺服器不接受此應用程式設定檔。請選擇其他供應商或地區，或前往「進階選項」中檢查應用程式 ID。",
+      "invalid_app_id": "應用程式 ID 僅可包含英文字母、數字、- 及 _。",
+      "invalid_server_url": "請輸入不包含路徑的 HTTPS 伺服器位址，例如 https://apis.example.com。"
     },
     "abort": {
       "already_configured": "此雲端帳號已設定。",

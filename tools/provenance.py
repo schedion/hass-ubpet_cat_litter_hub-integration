@@ -78,7 +78,7 @@ def record(review):
         category = "project-source"
         if name.startswith("brand/"):
             category = "project-artwork"
-        elif name in {"mobile_apps.json", "providers.json", "metrics.json", "http_profile.json"}:
+        elif name in {"mobile_apps.json", "providers.json", "metrics.json", "http_profile.json", "dialing_codes.json"}:
             category = "compatibility-data"
         elif name == "vendor_app_keys.json":
             category = "third-party-application-data"

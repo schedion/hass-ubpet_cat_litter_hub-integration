@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.17 — Regional app variants and phone accounts
+
+- Tell an unknown account, a rejected app profile and a rejected password apart in the setup form instead of one generic "login rejected" message.
+- On the selected server, try the other known app profiles when the server answers "no such account" or "app not accepted". Any password rejection stops the search; other servers are still never tried automatically. (#7, #8, #11)
+- Retry phone-number accounts with the international dialing code as area code and the number without a typed `+86` prefix. The accepted variant is saved, so later logins need one request. (#11)
+- Advanced mode: enter an own app ID and server URL for app variants without a bundled profile. A known app ID keeps its predefined key; a typed server is kept on reconfiguration.
+
 ## 2026.11.20
 
 - Publish the first build of the day without a build suffix. Later builds use .1, .2, and so on.

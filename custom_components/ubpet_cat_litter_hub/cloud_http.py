@@ -26,6 +26,17 @@ class UbpetAuthenticationError(UbpetApiError):
     """Credentials must be corrected before further automatic attempts."""
 
 
+class UbpetAccountNotFoundError(UbpetAuthenticationError):
+    """The server answered that no such account exists for this app profile.
+
+    No password was rejected, so another app profile on the same server may still know the account.
+    """
+
+
+class UbpetAppRejectedError(UbpetAuthenticationError):
+    """The server does not accept logins from this app profile at all."""
+
+
 @dataclass(slots=True)
 class UbpetAuth:
     token: str

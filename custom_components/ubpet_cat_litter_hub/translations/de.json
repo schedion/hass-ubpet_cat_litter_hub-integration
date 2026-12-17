@@ -27,7 +27,9 @@
           "country": "Kontoland (aus der App)",
           "username": "Konto",
           "password": "Passwort",
-          "app_key": "App-Signaturschlüssel"
+          "app_key": "App-Signaturschlüssel",
+          "app_id": "App-ID (erweitert)",
+          "server_url": "Server-URL (erweitert)"
         }
       }
     },
@@ -37,7 +39,11 @@
       "invalid_auth": "Anmeldung abgelehnt. App/Anbieter, Kontoregion, Land und Passwort prüfen. Eine falsche Region zeigt sich ebenfalls als falsches Passwort.",
       "cannot_connect": "Der Anbieter ist nicht erreichbar. Bitte später erneut versuchen.",
       "missing_devices": "Mit diesen Einstellungen fehlen bisher verbundene Katzenklos. Bitte die Kontoregion prüfen.",
-      "account_changed": "Für ein anderes Konto bitte einen weiteren Konfigurationseintrag anlegen."
+      "account_changed": "Für ein anderes Konto bitte einen weiteren Konfigurationseintrag anlegen.",
+      "account_not_found": "Der Server kennt dieses Konto unter keinem bekannten App-Profil. Kontoregion und Land prüfen. Konten aus regionalen App-Varianten (z. B. UPET-NA, UPET-ASIA oder die App für Festlandchina) brauchen eventuell eine eigene App-ID und einen eigenen Server in den erweiterten Optionen.",
+      "app_rejected": "Der Server akzeptiert dieses App-Profil nicht. Anderen Anbieter oder andere Region wählen oder die App-ID in den erweiterten Optionen prüfen.",
+      "invalid_app_id": "Die App-ID darf nur Buchstaben, Ziffern, - und _ enthalten.",
+      "invalid_server_url": "HTTPS-Serveradresse ohne Pfad eingeben, z. B. https://apis.example.com."
     },
     "abort": {
       "already_configured": "Dieses Cloudkonto ist bereits eingerichtet.",

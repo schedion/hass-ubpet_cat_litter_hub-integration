@@ -27,7 +27,9 @@
           "country": "Paese dell'account (app)",
           "username": "Account",
           "password": "Password",
-          "app_key": "App signing key"
+          "app_key": "App signing key",
+          "app_id": "ID app (avanzato)",
+          "server_url": "URL del server (avanzato)"
         }
       }
     },
@@ -37,7 +39,11 @@
       "invalid_auth": "Accesso rifiutato. Controlla app/fornitore, regione dell'account, paese e password. Una regione errata appare anche come password errata.",
       "cannot_connect": "Il fornitore non è raggiungibile. Riprova più tardi.",
       "missing_devices": "Le nuove impostazioni non restituiscono tutte le lettiere collegate in precedenza. Controlla la regione dell'account.",
-      "account_changed": "Crea un'altra voce di configurazione per un altro account."
+      "account_changed": "Crea un'altra voce di configurazione per un altro account.",
+      "account_not_found": "Il server non riconosce questo account in nessun profilo app conosciuto. Verifica la regione e il Paese dell'account. Gli account provenienti da varianti regionali dell'app (come UPET-NA, UPET-ASIA o l'app per la Cina continentale) potrebbero richiedere un proprio ID app e un proprio server nelle opzioni avanzate.",
+      "app_rejected": "Il server non accetta questo profilo dell'app. Scegli un altro provider o un'altra regione, oppure controlla l'ID dell'app nelle opzioni avanzate.",
+      "invalid_app_id": "L'ID dell'app può contenere solo lettere, cifre, il carattere \"-\" e il carattere \"_\".",
+      "invalid_server_url": "Inserisci l'indirizzo di un server HTTPS senza percorso, ad esempio https://apis.example.com."
     },
     "abort": {
       "already_configured": "Questo account cloud è già configurato.",

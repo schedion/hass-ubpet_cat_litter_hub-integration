@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import re
 import uuid
+from urllib.parse import urlsplit
 
 import voluptuous as vol
 from homeassistant import config_entries
@@ -11,15 +13,18 @@ from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import callback
 from homeassistant.helpers import selector
 
-from .api import UbpetApiError, UbpetClient
+from .account_setup import connect
+from .api import UbpetApiError
 from .app_credentials import reusable_app_key
+from .cloud_http import UbpetAccountNotFoundError, UbpetAppRejectedError
 from .const import (
-    CLIENT_KEYS,
+    CONF_APP_ID,
     CONF_AREA_CODE,
     CONF_COUNTRY,
     CONF_LEGACY_ENTRY_ID,
     CONF_PROVIDER,
     CONF_REGION,
+    CONF_SERVER_URL,
     DEFAULT_RECORDS_PER_FETCH,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
@@ -34,19 +39,17 @@ from .providers import (
     BASIS_TIMEZONE,
     PROVIDERS,
     account_unique_id,
+    alternative_app_profiles,
     credentials,
     endpoint,
     infer_provider,
     infer_region,
     predefined_app_key,
+    predefined_key_for_app_id,
     suggest_region_with_basis,
 )
 
-
-def _validate(data: dict) -> list[dict]:
-    client = UbpetClient(**{key: data[key] for key in (*CLIENT_KEYS, CONF_AREA_CODE)})
-    client.login()
-    return client.get_devices()
+_APP_ID = re.compile(r"[0-9A-Za-z_-]{1,64}")
 
 
 def _normalize_country(value) -> str:
@@ -54,6 +57,18 @@ def _normalize_country(value) -> str:
     if len(country) != 2 or not country.isascii() or not country.isalpha():
         raise ValueError("Country is required")
     return country
+
+
+def _normalize_server_url(value) -> str | None:
+    """Return ``https://host[:port]`` for a typed server, ``None`` for an empty field."""
+    text = str(value or "").strip()
+    if not text:
+        return None
+    url = urlsplit(text if "://" in text else "https://" + text)
+    if (url.scheme != "https" or not url.hostname or url.username or url.password
+            or url.query or url.fragment or url.path not in ("", "/")):
+        raise ValueError("Invalid server URL")
+    return f"https://{url.hostname.lower()}" + (f":{url.port}" if url.port else "")
 
 
 class UbpetConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -115,6 +130,10 @@ class UbpetConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     return result
             except (ValueError, KeyError):
                 errors["base"] = "invalid_input"
+            except UbpetAccountNotFoundError:
+                errors["base"] = "account_not_found"
+            except UbpetAppRejectedError:
+                errors["base"] = "app_rejected"
             except UbpetApiError as err:
                 errors["base"] = "invalid_auth" if err.status in (200, 400, 401, 403) else "cannot_connect"
             except OSError:
@@ -142,10 +161,17 @@ class UbpetConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             display_region = region
         app, same_app = self._app_profile(old, display_region)
         has_key = bool(same_app and old.get("app_key")) or bool(self._automatic_app_key(display_region, app))
-        if not has_key or self.context.get("show_advanced_options", False):
+        advanced = self.context.get("show_advanced_options", False)
+        if not has_key or advanced:
             key_field = vol.Optional if has_key else vol.Required
             fields[key_field("app_key")] = selector.TextSelector(
                 selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
+            )
+        if advanced:
+            # For app variants without a bundled profile; empty fields keep the provider defaults.
+            fields[vol.Optional(CONF_APP_ID)] = str
+            fields[vol.Optional(CONF_SERVER_URL)] = selector.TextSelector(
+                selector.TextSelectorConfig(type=selector.TextSelectorType.URL)
             )
         return self.async_show_form(
             step_id="account",
@@ -167,13 +193,29 @@ class UbpetConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             raise ValueError("Account and password are required")
         selected_region = user_input[CONF_REGION]
         app, same_app = self._app_profile(old, selected_region)
-        signing_key = str(user_input.get("app_key") or "").strip()
-        if not signing_key and same_app:
+        custom_app_id = str(user_input.get(CONF_APP_ID) or "").strip()
+        if custom_app_id and not _APP_ID.fullmatch(custom_app_id):
+            return None, {CONF_APP_ID: "invalid_app_id"}
+        try:
+            custom_server = _normalize_server_url(user_input.get(CONF_SERVER_URL))
+        except ValueError:
+            return None, {CONF_SERVER_URL: "invalid_server_url"}
+        if custom_app_id:
+            app = {**app, "app_id": custom_app_id}
+        base_url = custom_server or self._saved_custom_server(old, same_app, selected_region)
+        base_url = base_url or endpoint(self._provider, selected_region)
+        typed_key = str(user_input.get("app_key") or "").strip()
+        signing_key = typed_key
+        if not signing_key and same_app and app["app_id"] == old.get("app_id"):
             signing_key = old.get("app_key")
         if not signing_key:
-            signing_key = self._automatic_app_key(selected_region, app)
+            signing_key = self._automatic_app_key(selected_region, app, base_url)
         if not signing_key:
             return None, {"app_key": "app_key_required"}
+        # Only a plain provider profile searches the server's other app profiles.
+        explicit = bool(custom_app_id or custom_server or typed_key)
+        standard = app == credentials(self._provider, selected_region)
+        alternatives = [] if explicit or not standard else alternative_app_profiles(self._provider, selected_region)
         data = {
             **app,
             "app_key": signing_key,
@@ -183,18 +225,16 @@ class UbpetConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             CONF_AREA_CODE: country,
             "account": account,
             "password": password,
-            "base_url": endpoint(self._provider, selected_region),
+            "base_url": base_url,
             "device_id": old.get("device_id") or uuid.uuid4().hex,
             **({CONF_LEGACY_ENTRY_ID: old[CONF_LEGACY_ENTRY_ID]} if old.get(CONF_LEGACY_ENTRY_ID) else {}),
         }
-        identity = account_unique_id(data)
-        own_id = self._existing.entry_id if self._existing else None
-        if any(
-            entry.entry_id != own_id and account_unique_id(dict(entry.data)) == identity
-            for entry in self._async_current_entries()
-        ):
+        if self._is_duplicate(data):
             return self.async_abort(reason="already_configured"), {}
-        devices = await self.hass.async_add_executor_job(_validate, data)
+        data, devices = await self.hass.async_add_executor_job(connect, data, alternatives)
+        identity = account_unique_id(data)
+        if self._is_duplicate(data):
+            return self.async_abort(reason="already_configured"), {}
         if not self._existing:
             await self.async_set_unique_id(identity)
             self._abort_if_unique_id_configured()
@@ -207,6 +247,21 @@ class UbpetConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         reason = "reauth_successful" if self.context.get("source") == "reauth" else "reconfigure_successful"
         return self.async_abort(reason=reason), {}
 
+    def _is_duplicate(self, data) -> bool:
+        identity = account_unique_id(data)
+        own_id = self._existing.entry_id if self._existing else None
+        return any(
+            entry.entry_id != own_id and account_unique_id(dict(entry.data)) == identity
+            for entry in self._async_current_entries()
+        )
+
+    def _saved_custom_server(self, old, same_app, region) -> str | None:
+        """A server typed in an earlier setup stays in use until it is replaced."""
+        saved = old.get("base_url")
+        if same_app and saved and saved.rstrip("/") != endpoint(self._provider, region).rstrip("/"):
+            return saved
+        return None
+
     def _app_profile(self, old, region):
         app = credentials(self._provider, region)
         saved_region = old.get(CONF_REGION) or infer_region(old)
@@ -215,18 +270,21 @@ class UbpetConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             app = {key: old.get(key, value) for key, value in app.items()}
         return app, same_app
 
-    def _saved_app_key(self, region, app):
+    def _saved_app_key(self, base_url, app):
         # Read configuration data only; the removed integration's Python is never loaded.
         saved = [entry.data for domain in (DOMAIN, LEGACY_DOMAIN)
                  for entry in self.hass.config_entries.async_entries(domain)]
-        return reusable_app_key({"base_url": endpoint(self._provider, region), **app}, saved)
+        return reusable_app_key({"base_url": base_url, **app}, saved)
 
-    def _automatic_app_key(self, region, app):
-        saved = self._saved_app_key(region, app)
+    def _automatic_app_key(self, region, app, base_url=None):
+        saved = self._saved_app_key(base_url or endpoint(self._provider, region), app)
         if saved is not None:
             return saved
         if app == credentials(self._provider, region):
             return predefined_app_key(self._provider, region)
+        # A known app ID keeps its published key, even when paired with a typed server.
+        if app.get("product") == credentials(self._provider, region)["product"]:
+            return predefined_key_for_app_id(app["app_id"])
         return None
 
     def _reconfigure_conflict(self, devices, account, old) -> str | None:

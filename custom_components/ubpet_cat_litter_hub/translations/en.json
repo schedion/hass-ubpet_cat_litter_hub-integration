@@ -27,7 +27,9 @@
           "country": "Account country (app)",
           "username": "Account",
           "password": "Password",
-          "app_key": "App signing key"
+          "app_key": "App signing key",
+          "app_id": "App ID (advanced)",
+          "server_url": "Server URL (advanced)"
         }
       }
     },
@@ -37,7 +39,11 @@
       "invalid_auth": "Login rejected. Check the app/provider, account region, country and password. A wrong region also shows up as a wrong password.",
       "cannot_connect": "The vendor could not be reached. Try again later.",
       "missing_devices": "The new settings do not return all previously connected boxes. Check the account region.",
-      "account_changed": "Create another configuration entry for a different account."
+      "account_changed": "Create another configuration entry for a different account.",
+      "account_not_found": "The server does not know this account under any known app profile. Check the account region and country. Accounts from regional app variants (such as UPET-NA, UPET-ASIA or the mainland China app) may need their own app ID and server under advanced options.",
+      "app_rejected": "The server does not accept this app profile. Choose another provider or region, or check the app ID under advanced options.",
+      "invalid_app_id": "The app ID may only contain letters, digits, - and _.",
+      "invalid_server_url": "Enter an HTTPS server address without a path, for example https://apis.example.com."
     },
     "abort": {
       "already_configured": "This cloud account is already configured.",

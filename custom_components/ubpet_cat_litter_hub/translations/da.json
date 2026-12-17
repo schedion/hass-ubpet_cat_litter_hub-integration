@@ -27,7 +27,9 @@
           "country": "Kontoens land (app)",
           "username": "Konto",
           "password": "Adgangskode",
-          "app_key": "App signing key"
+          "app_key": "App signing key",
+          "app_id": "App-ID (avanceret)",
+          "server_url": "Server-URL (avanceret)"
         }
       }
     },
@@ -37,7 +39,11 @@
       "invalid_auth": "Login afvist. Kontrollér app/udbyder, kontoregion, land og adgangskode. En forkert region ses også som en forkert adgangskode.",
       "cannot_connect": "Udbyderen kunne ikke kontaktes. Prøv igen senere.",
       "missing_devices": "De nye indstillinger returnerer ikke alle tidligere tilsluttede kattebakker. Kontrollér kontoregionen.",
-      "account_changed": "Opret en ny konfigurationspost til en anden konto."
+      "account_changed": "Opret en ny konfigurationspost til en anden konto.",
+      "account_not_found": "Serveren genkender ikke denne konto under nogen kendt app-profil. Kontroller kontoens region og land. Konti fra regionale app-varianter (f.eks. UPET-NA, UPET-ASIA eller appen til det kinesiske fastland) kan kræve deres eget app-ID og deres egen server under de avancerede indstillinger.",
+      "app_rejected": "Serveren accepterer ikke denne app-profil. Vælg en anden udbyder eller region, eller tjek app-ID’et under de avancerede indstillinger.",
+      "invalid_app_id": "App-ID’et må kun indeholde bogstaver, tal, - og _.",
+      "invalid_server_url": "Indtast en HTTPS-serveradresse uden sti, f.eks. https://apis.example.com."
     },
     "abort": {
       "already_configured": "Denne skykonto er allerede konfigureret.",

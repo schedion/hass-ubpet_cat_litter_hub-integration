@@ -249,3 +249,43 @@ def test_diagnostics_hide_identifiers_but_keep_firmware():
     assert {clean[k] for k in ("account", "password", "device_id")} == {"REDACTED"}
     assert clean["config"] == {"wifiName": "REDACTED", "gmtTimeZone": "GMT+03:00", "firmwareVersion": "v1"}
     assert clean["cats"] == [{"nickname": "REDACTED", "icon": "REDACTED"}]
+
+
+def test_unknown_account_for_every_type_is_reported_as_not_found(client, server):
+    calls, replies = server
+    replies.extend([(400, {"code": 2004})] * 3)
+    with pytest.raises(http.UbpetAccountNotFoundError):
+        client.login()
+    assert len(calls) == 3
+    with pytest.raises(http.UbpetAccountNotFoundError):
+        client.login()
+    assert len(calls) == 3, "a rejected account must not be retried automatically"
+
+
+def test_rejected_app_profile_stops_after_one_request(client, server):
+    calls, replies = server
+    replies.append((400, {"code": 2013}))
+    with pytest.raises(http.UbpetAppRejectedError):
+        client.login()
+    assert len(calls) == 1
+
+
+def test_wrong_password_is_not_reported_as_unknown_account(client, server):
+    calls, replies = server
+    replies.extend([(400, {"code": 2004}), (400, {"code": 2002})])
+    with pytest.raises(http.UbpetAuthenticationError) as rejected:
+        client.login()
+    assert not isinstance(rejected.value, http.UbpetAccountNotFoundError)
+    assert len(calls) == 2
+
+
+def test_phone_account_retries_with_the_international_dialing_code(client, server):
+    calls, replies = server
+    client.account, client.area_code = "+86 138-0013-8000", "CN"
+    replies.extend([(400, {"code": 2004}), (400, {"code": 2004}), (400, {"code": 1009}), (200, session())])
+    assert client.login().token == "first"
+    assert [(call[2]["account"], call[2]["areaCode"]) for call in calls] == [
+        ("+86 138-0013-8000", "CN"), ("+86 138-0013-8000", "CN"), ("+86 138-0013-8000", "CN"),
+        ("13800138000", "86"),
+    ]
+    assert (client.account, client.area_code) == ("13800138000", "86")

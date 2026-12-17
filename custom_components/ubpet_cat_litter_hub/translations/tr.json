@@ -27,7 +27,9 @@
           "country": "Hesap ülkesi (uygulama)",
           "username": "Hesap",
           "password": "Parola",
-          "app_key": "App signing key"
+          "app_key": "App signing key",
+          "app_id": "Uygulama Kimliği (gelişmiş)",
+          "server_url": "Sunucu URL'si (gelişmiş)"
         }
       }
     },
@@ -37,7 +39,11 @@
       "invalid_auth": "Giriş reddedildi. Uygulamayı/sağlayıcıyı, hesap bölgesini, ülkeyi ve parolayı kontrol edin. Yanlış bölge de yanlış parola olarak görünür.",
       "cannot_connect": "Sağlayıcıya ulaşılamadı. Daha sonra tekrar deneyin.",
       "missing_devices": "Yeni ayarlar daha önce bağlı tüm kedi tuvaletlerini döndürmüyor. Hesap bölgesini kontrol edin.",
-      "account_changed": "Farklı bir hesap için başka bir yapılandırma girdisi oluşturun."
+      "account_changed": "Farklı bir hesap için başka bir yapılandırma girdisi oluşturun.",
+      "account_not_found": "Sunucu, bu hesabı bilinen hiçbir uygulama profili altında tanımıyor. Hesabın bölgesini ve ülkesini kontrol edin. Bölgesel uygulama sürümlerine ait hesaplar (örneğin UPET-NA, UPET-ASIA veya Çin anakarası uygulaması gibi) için, gelişmiş seçenekler altında kendi uygulama kimliği ve sunucusu gerekebilir.",
+      "app_rejected": "Sunucu bu uygulama profilini kabul etmiyor. Başka bir sağlayıcı veya bölge seçin ya da gelişmiş seçenekler altındaki uygulama kimliğini kontrol edin.",
+      "invalid_app_id": "Uygulama kimliği yalnızca harfler, rakamlar, - ve _ karakterlerini içerebilir.",
+      "invalid_server_url": "Yol bilgisi içermeyen bir HTTPS sunucu adresi girin; örneğin, https://apis.example.com."
     },
     "abort": {
       "already_configured": "Bu bulut hesabı zaten yapılandırılmış.",

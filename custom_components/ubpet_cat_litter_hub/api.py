@@ -13,12 +13,15 @@ from threading import Lock
 from .cloud_http import (
     CloudHTTP,
     Route,
+    UbpetAccountNotFoundError,
     UbpetApiError,
+    UbpetAppRejectedError,
     UbpetAuth,
     UbpetAuthenticationError,
     protocol_digest,
     response_data,
 )
+from .phone_accounts import login_variants
 
 _CONFIG_ROOT = "/catbox-server/box/config/"
 _DEO_ROOT = "/catbox-server/app/deodorant-block/"
@@ -45,6 +48,14 @@ ROUTES = {
 }
 _WRONG_ACCOUNT_KIND = {1009, 2004, 2010, 2011, 2019, 2042}
 _WRONG_CREDENTIALS = {2002, 2006, 2014, 2342}
+# "User does not exist": no password was checked, so another app profile may still know the account.
+_ACCOUNT_NOT_FOUND = {2004}
+# "Illegal app login": this server does not accept the app profile at all.
+_APP_REJECTED = {2013}
+
+
+def _error_code(failure: UbpetApiError):
+    return failure.payload.get("code") if isinstance(failure.payload, dict) else None
 
 
 class UbpetClient:
@@ -67,10 +78,10 @@ class UbpetClient:
         if self.auth_paused_until > time.monotonic():
             raise UbpetApiError(409, {"code": "session_in_use"})
 
-    def _authenticate_kind(self, kind):
+    def _authenticate_kind(self, kind, account, area_code):
         envelope = self._http.exchange(ROUTES["login"], {
-            "account": self.account, "password": protocol_digest(self.password),
-            "accountType": kind, "areaCode": self.area_code,
+            "account": account, "password": protocol_digest(self.password),
+            "accountType": kind, "areaCode": area_code,
         })
         payload = envelope.get("data", envelope) if isinstance(envelope, dict) else None
         if not isinstance(payload, dict) or not isinstance(payload.get("token"), dict):
@@ -82,22 +93,42 @@ class UbpetClient:
         owner = user.get("userId") if isinstance(user, dict) else None
         return UbpetAuth(details["token"], details.get("refreshToken"), details.get("expireAt"), owner)
 
-    def _new_session(self):
-        kinds = ["1", "0", "2"] if "@" in self.account else ["0", "1", "2"]
-        for index, kind in enumerate(kinds):
+    def _authenticate_any_kind(self, account, area_code):
+        """Try every account type; a wrong type answers like an unknown account."""
+        kinds = ["1", "0", "2"] if "@" in account else ["0", "1", "2"]
+        account_unknown, last_failure = False, None
+        for kind in kinds:
             try:
-                self.auth = self._authenticate_kind(kind)
-                return self.auth
+                return self._authenticate_kind(kind, account, area_code)
             except UbpetApiError as failure:
-                code = failure.payload.get("code") if isinstance(failure.payload, dict) else None
-                terminal = failure.status in (401, 403) or code in _WRONG_CREDENTIALS
-                fallback = not terminal and code in _WRONG_ACCOUNT_KIND and index + 1 < len(kinds)
-                if fallback:
-                    continue
-                if terminal or code in _WRONG_ACCOUNT_KIND:
-                    self._credential_failure = UbpetAuthenticationError(failure.status, failure.payload)
-                    raise self._credential_failure from failure
+                code = _error_code(failure)
+                if failure.status in (401, 403) or code in _WRONG_CREDENTIALS:
+                    raise UbpetAuthenticationError(failure.status, failure.payload) from failure
+                if code in _APP_REJECTED:
+                    raise UbpetAppRejectedError(failure.status, failure.payload) from failure
+                if code not in _WRONG_ACCOUNT_KIND:
+                    raise
+                account_unknown = account_unknown or code in _ACCOUNT_NOT_FOUND
+                last_failure = failure
+        rejection = UbpetAccountNotFoundError if account_unknown else UbpetAuthenticationError
+        raise rejection(last_failure.status, last_failure.payload) from last_failure
+
+    def _new_session(self):
+        not_found = None
+        for account, area_code in login_variants(self.account, self.area_code):
+            try:
+                self.auth = self._authenticate_any_kind(account, area_code)
+            except UbpetAccountNotFoundError as failure:
+                not_found = failure
+                continue
+            except UbpetAuthenticationError as failure:
+                self._credential_failure = failure
                 raise
+            # Keep the variant the server accepted so later sessions need a single request.
+            self.account, self.area_code = account, area_code
+            return self.auth
+        self._credential_failure = not_found
+        raise not_found
 
     def _valid_session(self, rejected):
         if self.auth is None or self.auth.token == rejected:

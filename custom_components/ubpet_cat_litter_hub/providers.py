@@ -80,6 +80,29 @@ def predefined_app_key(provider: str, region: str) -> str | None:
     return value if isinstance(value, str) and value else None
 
 
+def predefined_key_for_app_id(app_id: str) -> str | None:
+    """Published key of a known app profile, so a known app ID also works with a custom server."""
+    for name, app in APPS.items():
+        if app["app_id"] == app_id:
+            value = _PREDEFINED_APP_KEYS.get(name)
+            return value if isinstance(value, str) and value else None
+    return None
+
+
+def alternative_app_profiles(provider: str, region: str) -> list[dict[str, str]]:
+    """Other known app profiles with a published key, in a stable order, for the same server.
+
+    Regional app variants (UPET-NA, UPET-ASIA, the mainland China app) keep their accounts under
+    an app ID that differs from the one a provider uses by default.
+    """
+    primary = credentials(provider, region)["app_id"]
+    return [
+        {**app, "app_key": _PREDEFINED_APP_KEYS[name]}
+        for name, app in APPS.items()
+        if app["app_id"] != primary and _PREDEFINED_APP_KEYS.get(name)
+    ]
+
+
 def suggest_region_with_basis(country: str | None, time_zone: str | None = None) -> tuple[str, str]:
     """Pre-select a region from the Home Assistant country, then its time zone. Never authoritative."""
     if region := _COUNTRY_REGION.get((country or "").upper()):

@@ -27,7 +27,9 @@
           "country": "Země účtu (aplikace)",
           "username": "Účet",
           "password": "Heslo",
-          "app_key": "App signing key"
+          "app_key": "App signing key",
+          "app_id": "ID aplikace (pokročilé)",
+          "server_url": "URL serveru (pokročilé)"
         }
       }
     },
@@ -37,7 +39,11 @@
       "invalid_auth": "Přihlášení bylo odmítnuto. Zkontrolujte aplikaci/poskytovatele, oblast účtu, zemi a heslo. Špatná oblast se projeví i jako špatné heslo.",
       "cannot_connect": "Poskytovatele se nepodařilo kontaktovat. Zkuste to později.",
       "missing_devices": "Nové nastavení nevrací všechny dříve připojené toalety. Zkontrolujte oblast účtu.",
-      "account_changed": "Pro jiný účet vytvořte další konfigurační záznam."
+      "account_changed": "Pro jiný účet vytvořte další konfigurační záznam.",
+      "account_not_found": "Server tento účet nenachází v žádném známém profilu aplikace. Zkontrolujte region a zemi účtu. Účty z regionálních variant aplikací (například UPET-NA, UPET-ASIA nebo aplikace pro pevninskou Čínu) mohou v pokročilých nastaveních vyžadovat vlastní ID aplikace a server.",
+      "app_rejected": "Server tento profil aplikace nepřijímá. Vyberte jiného poskytovatele nebo jinou oblast, případně zkontrolujte ID aplikace v pokročilých nastaveních.",
+      "invalid_app_id": "ID aplikace smí obsahovat pouze písmena, číslice, znak „-“ a „_“.",
+      "invalid_server_url": "Zadejte adresu serveru HTTPS bez cesty, například https://apis.example.com."
     },
     "abort": {
       "already_configured": "Tento cloudový účet je již nastaven.",
