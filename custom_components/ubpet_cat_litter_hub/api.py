@@ -52,10 +52,19 @@ _WRONG_CREDENTIALS = {2002, 2006, 2014, 2342}
 _ACCOUNT_NOT_FOUND = {2004}
 # "Illegal app login": this server does not accept the app profile at all.
 _APP_REJECTED = {2013}
+# Litter-box-only sections. Other UBTECH products on the same account (vacuums, robots)
+# appear in the shared device list too, but the litter box service refuses them.
+_LITTER_BOX_PROBES = ("config", "box_use_times")
 
 
 def _error_code(failure: UbpetApiError):
     return failure.payload.get("code") if isinstance(failure.payload, dict) else None
+
+
+def _refuses_device(failure: UbpetApiError) -> bool:
+    """A numeric vendor code without a server or session problem: the service has no such box."""
+    code = _error_code(failure)
+    return failure.status in (200, 400) and isinstance(code, int) and not isinstance(code, bool) and code != 0
 
 
 class UbpetClient:
@@ -71,6 +80,8 @@ class UbpetClient:
         self._auth_lock = Lock()
         self._credential_failure = None
         self._section_values, self._unsupported_until = {}, {}
+        # Device classification; kept for the client's lifetime so each device is probed once.
+        self._section_refused, self._litter_boxes, self._other_devices = set(), set(), {}
 
     def _guard_auth(self):
         if self._credential_failure is not None:
@@ -256,12 +267,31 @@ class UbpetClient:
                     raise
                 if failure.status in {404, 405}:
                     self._unsupported_until[key] = time.monotonic() + 3600
+                elif _refuses_device(failure):
+                    self._section_refused.add(key)
             except (OSError, RuntimeError):
                 pass
             else:
                 self._section_values[key] = value
+                self._section_refused.discard(key)
                 fresh = True
         return self._section_values.get(key, default), fresh
+
+    def _classify(self, serial, box) -> bool:
+        """Return whether a device is a litter box. Undecided devices count as litter boxes.
+
+        A box is confirmed by any answer from the litter box service. Only a device that this
+        service refuses in every probe, and was never confirmed, is set aside as another product.
+        """
+        if serial in self._litter_boxes:
+            return True
+        if any(box["fresh"].get(name) for name in _LITTER_BOX_PROBES):
+            self._litter_boxes.add(serial)
+            return True
+        if all((serial, name) in self._section_refused for name in _LITTER_BOX_PROBES):
+            self._other_devices[serial] = box["device"]
+            return False
+        return True
 
     def get_dashboard(self):
         self.ensure_login()
@@ -275,8 +305,9 @@ class UbpetClient:
         dashboard = {"devices": {}, "user_id": self.auth.user_id if self.auth else None}
         boxes = dashboard["devices"]
         for device in self.get_devices():
-            if isinstance(device, dict) and device.get("serialNumber"):
-                boxes[device["serialNumber"]] = {"device": device, "fresh": {}}
+            serial = device.get("serialNumber") if isinstance(device, dict) else None
+            if serial and serial not in self._other_devices:
+                boxes[serial] = {"device": device, "fresh": {}}
         with ThreadPoolExecutor(max_workers=4, thread_name_prefix="litter-cloud") as pool:
             pending = {pool.submit(self._optional, "cats", self.get_cats, default=[]): (None, "cats")}
             for serial, box in boxes.items():
@@ -293,4 +324,8 @@ class UbpetClient:
                     dashboard[name], dashboard["cats_fresh"] = value, fresh
                 else:
                     boxes[serial][name], boxes[serial]["fresh"][name] = value, fresh
+        for serial in [serial for serial, box in boxes.items() if not self._classify(serial, box)]:
+            del boxes[serial]
+        # Shown in diagnostics only, so a skipped product remains traceable.
+        dashboard["other_devices"] = list(self._other_devices.values())
         return dashboard

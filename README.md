@@ -84,6 +84,8 @@ On the **selected server**, the first login does try the other known app profile
 
 **Regional app variants without a bundled profile** (for example UPET-NA, UPET-ASIA or AIR宠物) can be entered by hand: enable *Advanced mode* in your Home Assistant user profile, then the account form shows **App ID**, **Server URL** and **App signing key**. A known app ID keeps its predefined key, so pairing it with another server only needs the URL. The error message tells apart an unknown account, a rejected app profile and a rejected password.
 
+Other UBTECH products on the same account (such as a robot vacuum) are recognised because the litter box service refuses them, and they are left out. They appear under `other_devices` in the diagnostics. Connection or server errors never hide a litter box.
+
 The vendor partly allows only one session per account. When another login takes the session over, the integration backs off with a growing delay and also pauses REST logins. A separate account shared by the owner can help; some settings still require owner rights.
 
 ## Dashboard cards

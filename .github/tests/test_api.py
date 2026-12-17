@@ -289,3 +289,54 @@ def test_phone_account_retries_with_the_international_dialing_code(client, serve
         ("13800138000", "86"),
     ]
     assert (client.account, client.area_code) == ("13800138000", "86")
+
+
+def dashboard_client(client, monkeypatch, refused=(), failure=None):
+    """Two devices on one account; the litter box service answers only for the box."""
+    client.auth = api.UbpetAuth("token", None, None, 42)
+    counted = []
+    monkeypatch.setattr(client, "get_devices", lambda: [
+        {"serialNumber": "box", "deviceName": "Box"}, {"serialNumber": "vacuum", "deviceName": "V10"},
+    ])
+    for method in ("get_deodorant_status", "get_device_online", "get_box_records", "get_capabilities"):
+        monkeypatch.setattr(client, method, lambda *_: {})
+    monkeypatch.setattr(client, "get_cats", lambda: [])
+
+    def litter_box_service(serial, *_):
+        counted.append(serial)
+        if serial in refused:
+            raise failure or api.UbpetApiError(400, {"code": 4001})
+        return {"wifiName": "fixture"}
+
+    monkeypatch.setattr(client, "get_all_config", litter_box_service)
+    monkeypatch.setattr(client, "get_box_use_times", litter_box_service)
+    return counted
+
+
+def test_other_products_on_the_account_are_set_aside(client, monkeypatch):
+    counted = dashboard_client(client, monkeypatch, refused={"vacuum"})
+    state = client.get_dashboard()
+    assert list(state["devices"]) == ["box"]
+    assert state["other_devices"] == [{"serialNumber": "vacuum", "deviceName": "V10"}]
+    counted.clear()
+    client.get_dashboard()
+    assert "vacuum" not in counted, "a set-aside product is not probed again"
+
+
+@pytest.mark.parametrize("failure", [
+    api.UbpetApiError(500, {"code": 1}),
+    api.UbpetApiError(200, {"code": "invalid_response_shape"}),
+    OSError("timeout"),
+])
+def test_unclear_failures_never_hide_a_device(client, monkeypatch, failure):
+    dashboard_client(client, monkeypatch, refused={"vacuum"}, failure=failure)
+    assert set(client.get_dashboard()["devices"]) == {"box", "vacuum"}
+
+
+def test_a_confirmed_box_stays_when_the_service_later_refuses_it(client, monkeypatch):
+    dashboard_client(client, monkeypatch)
+    client.get_dashboard()
+    dashboard_client(client, monkeypatch, refused={"box", "vacuum"})
+    state = client.get_dashboard()
+    assert set(state["devices"]) == {"box", "vacuum"}
+    assert state["other_devices"] == []
