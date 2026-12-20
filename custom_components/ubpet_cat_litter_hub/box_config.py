@@ -31,6 +31,19 @@ def empty_waste_bin_reminder_config(config: dict[str, Any]) -> dict[str, Any] | 
     return None
 
 
+def empty_waste_bin_reminder_days(config: dict[str, Any]) -> str | None:
+    """Read the reminder preset, including devices that omit an ID for disabled defaults."""
+    for item in config.get("notifyConfigList") or []:
+        if not isinstance(item, dict) or item.get("type") != REMINDER_NOTIFY_TYPE:
+            continue
+        if item.get("openSwitch") == 0:
+            return "off"
+        if item.get("notifyConfigId") is not None:
+            return mask_preset(reminder_mask(item))
+        return None
+    return None
+
+
 def first_period_config(config: dict[str, Any], list_key: str | None) -> dict[str, Any] | None:
     periods = config.get(list_key) if list_key else None
     if not isinstance(periods, list) or not periods or not isinstance(periods[0], dict):
