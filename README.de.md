@@ -9,7 +9,9 @@
 
 Eine Home-Assistant-Integration für smarte Katzenklos, die dieselbe Cloud-API nutzen: **UPET, UBPet, AIR PET, AIRROBO, Robotail und Meowant**. Mehrere Konten, Anbieter und Kontoregionen laufen nebeneinander in einer Integration, jedes mit eigener Verbindung.
 
-**Am UBPet C20 getestet:** Der Maintainer hat [`v2026.11.03.2`](https://github.com/seb5594/hass-ubpet_cat_litter_hub-integration/releases/tag/v2026.11.03.2) erfolgreich an einem echten Gerät getestet. Die automatisierten Kompatibilitätstests verwenden simulierten Cloud-Verkehr. Ein Gerätetest des überarbeiteten Clients in `2026.11.19.1` steht aus. Details stehen in der [Testdokumentation](docs/TESTEN.md).
+[Installation](#installation) · [App und Region wählen](#konto-einrichten) · [App-Schlüssel erklärt](docs/APP_KEYS.md) · [Altes FurryTail einrichten](docs/FURRYTAIL_LEGACY.md) · [Fehlersuche](#fehlersuche) · [Dashboard-Karten](#dashboard-karten)
+
+**Upstream-Hardwaretest:** Der Upstream-Maintainer meldete einen erfolgreichen Test am UBPet C20 mit [`v2026.11.03.2`](https://github.com/seb5594/hass-ubpet_cat_litter_hub-integration/releases/tag/v2026.11.03.2). Automatisierte Kompatibilitätstests verwenden simulierten Cloud-Verkehr. Fork-spezifisches Verhalten muss gegebenenfalls separat am Gerät geprüft werden; Details stehen in der [Testdokumentation](docs/TESTEN.md).
 
 ## Was die Integration kann
 
@@ -28,13 +30,19 @@ Eine Home-Assistant-Integration für smarte Katzenklos, die dieselbe Cloud-API n
 
 ## Installation
 
-Die bekannten App-Schlüssel sind vordefiniert und werden passend zu Anbieter und Region automatisch ausgewählt. Für die Einrichtung reichen die Kontodaten. Bestehende Einträge behalten ihre gespeicherten Werte; der App-Signaturschlüssel lässt sich direkt im Kontoformular überschreiben. [App-Daten und Lizenzumfang](docs/APP_SCHLUESSEL.md).
+Bekannte App-Profile werden passend zu Anbieter und Region automatisch ausgewählt. Die meisten Nutzer benötigen nur ihre Kontodaten. Für ein eigenes Profil zuerst [App-IDs und Signaturschlüssel](docs/APP_KEYS.md) lesen. Herkunft und Lizenzumfang der vordefinierten App-Daten sind separat dokumentiert: [App-Daten und Lizenzumfang](docs/APP_SCHLUESSEL.md).
 
 Home Assistant Core **ab 2023.6.0**, siehe [hacs.json](hacs.json). Den Stand der tatsächlich geprüften Versionen beschreibt [TESTEN.md](docs/TESTEN.md).
 
-1. Suche in HACS (Home Assistant 2026.10 und älter) oder unter **Einstellungen → Marketplace** (2026.11 und neuer) nach **Cat Litter Hub**, oder nutze das Badge *HACS · Marketplace* oben. Findet die Suche es nicht, füge `https://github.com/seb5594/hass-ubpet_cat_litter_hub-integration` am selben Ort zuerst als benutzerdefiniertes Repository hinzu (Kategorie **Integration**).
+1. Suche in HACS (Home Assistant 2026.10 und älter) oder unter **Einstellungen → Marketplace** (2026.11 und neuer) nach **Cat Litter Hub**, oder nutze das Badge *HACS · Marketplace* oben. Für diesen Fork füge `https://github.com/schedion/hass-ubpet_cat_litter_hub-integration` als benutzerdefiniertes Repository hinzu (Kategorie **Integration**). Für das Upstream-Projekt nutze stattdessen `https://github.com/seb5594/hass-ubpet_cat_litter_hub-integration`.
 2. **Cat Litter Hub** herunterladen und Home Assistant neu starten.
 3. Unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** nach **Cat Litter Hub** suchen (auch die Marken UPET, UBPet, AIRROBO, Robotail und Meowant finden den Eintrag).
+
+### Den `schedion`-Testfork installieren
+
+Dieser Abschnitt ist nur für Tests mit Änderungen aus dem `schedion`-Fork gedacht. In HACS oder Marketplace `https://github.com/schedion/hass-ubpet_cat_litter_hub-integration` als benutzerdefiniertes Repository mit Kategorie **Integration** hinzufügen und anschließend **Cat Litter Hub** installieren oder aktualisieren. Den aktuellen Teststand zeigt der [neueste Fork-Release](https://github.com/schedion/hass-ubpet_cat_litter_hub-integration/releases/latest). Home Assistant nach dem Update neu starten.
+
+Fork und Upstream verwenden dieselbe Home-Assistant-Domain. Cat Litter Hub darf nur einmal installiert sein. Beide Repositorys in HACS hinzuzufügen macht einen parallelen Betrieb nicht sicher.
 
 ### Umstieg von der UPET-Integration oder einem Fork
 
@@ -70,6 +78,17 @@ Auf dem **gewählten Server** probiert die erste Anmeldung die anderen bekannten
 Andere UBTECH-Produkte im selben Konto (z. B. ein Saugroboter) erkennt die Integration daran, dass der Katzenklo-Dienst sie ablehnt, und lässt sie weg. Sie stehen in der Diagnose unter `other_devices`. Verbindungs- oder Serverfehler blenden nie ein Katzenklo aus.
 
 Der Hersteller erlaubt teilweise nur eine Sitzung pro Konto. Bei einer Verdrängung durch eine andere Anmeldung tritt die Integration mit wachsender Wartezeit zurück und pausiert auch REST-Anmeldungen. Ein separates, vom Besitzer freigegebenes Konto kann helfen; einige Einstellungen verlangen trotzdem Besitzerrechte.
+
+## Fehlersuche
+
+| Anzeige | Prüfen |
+| --- | --- |
+| Der Server kennt das Konto nicht | App und Serverregion prüfen, mit der das Konto erstellt wurde. Das richtige Land gleicht eine falsche App oder Region nicht aus. |
+| Optionale Sensoren stehen auf `unknown` | Die Cloud-API lässt das Feld möglicherweise aus oder der Verlauf enthält kein passendes Ereignis. Ein inaktiver Knopf mit `unknown` ist normal. |
+| Besuchsaktivität bleibt beim alten FurryTail leer | Den neuesten `schedion`-Testfork installieren, Home Assistant neu starten und den nächsten Abruf abwarten. Bleibt der Verlauf leer, Diagnosedaten der Integration herunterladen und vor dem Teilen prüfen, ob Kennungen geschwärzt sind. |
+| Anmeldung funktioniert, Steuerung aber nicht | Prüfen, ob MQTT in den Integrationsoptionen aktiviert und das Gerät online ist. |
+
+Für ein Konto der alten FurryTail-App gelten die [separaten Einrichtungshinweise](docs/FURRYTAIL_LEGACY.md). Sie beschreiben ein funktionierendes US-Konto, veröffentlichen aber keinen App-Signaturschlüssel.
 
 ## Dashboard-Karten
 
@@ -128,12 +147,10 @@ Empfohlene Topics:
 
 ## Herkunft und Lizenzstatus
 
-Die frühere pauschale MIT-Angabe ab `2026.11.09.1` war für den noch übernommenen Code nicht belegt. Der Kandidat `2026.11.19.1` ersetzt die beanstandeten Implementierungen und dokumentiert den aktuellen Paketbestand. Die [MIT-Lizenz](LICENSE) betrifft die Projektimplementierung und eigenen Grafiken dieses Quellstands; frühere Archive werden dadurch nicht rückwirkend freigegeben. Die [Herkunftsprüfung](docs/LIZENZPRUEFUNG.md) beschreibt Änderungen, Prüfnachweise und Grenzen. Die HACS-Submission ist weiterhin ein Entwurf.
+Die frühere pauschale MIT-Angabe ab `2026.11.09.1` war für den noch übernommenen Code nicht belegt. Der Kandidat `2026.11.19.1` ersetzt die beanstandeten Implementierungen und dokumentiert den aktuellen Paketbestand. Die [MIT-Lizenz](LICENSE) betrifft die Projektimplementierung und eigenen Grafiken dieses Quellstands; frühere Archive werden dadurch nicht rückwirkend freigegeben. Die [Herkunftsprüfung](docs/LIZENZPRUEFUNG.md) beschreibt Änderungen, Prüfnachweise und Grenzen. Die Upstream-HACS-Einreichung ist noch ein Entwurf; dieser Fork veröffentlicht Testversionen zur Installation als benutzerdefiniertes Repository.
 
 ## Say thanks
 
-All my projects are built in my spare time, just for the fun of it. Still, they take a lot of time and care, and many of the smart home gadgets I buy end up here because I want to make them cloud-free and smart-home ready. Every bit of support means a lot to me.
-
-If my work helped you or turned out to be useful, show your appreciation with a hot drink for my next sleepless night.
+This fork builds on the work of the upstream maintainer, [seb5594](https://github.com/seb5594). If you would like to support the upstream project, use the links below.
 
 [![PayPal](https://img.shields.io/static/v1?label=Support&message=PayPal&color=0070BA&logo=paypal&logoColor=white&style=for-the-badge)](https://paypal.me/seb5594) [![Buy Me a Coffee](https://img.shields.io/static/v1?label=Support&message=Buy%20Me%20a%20Coffee&color=FFDD00&logo=buy-me-a-coffee&logoColor=black&style=for-the-badge)](https://buymeacoffee.com/seb5594)

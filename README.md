@@ -6,16 +6,15 @@
 </h1>
 
 <p align="center">
-  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=seb5594&amp;repository=hass-ubpet_cat_litter_hub-integration&amp;category=integration"><img src="https://img.shields.io/static/v1?label=HACS%20%C2%B7%20Marketplace&amp;message=Add%20integration&amp;color=41BDF5&amp;logo=homeassistantcommunitystore&amp;logoColor=white&amp;style=for-the-badge" alt="HACS · Marketplace" height="28"></a>
-  <a href="https://github.com/seb5594/hass-ubpet_cat_litter_hub-integration/actions/workflows/compat.yml"><img src="https://img.shields.io/static/v1?label=home%20assistant&amp;message=%E2%89%A5%202023.6.0&amp;color=1877A5&amp;style=for-the-badge" alt="home assistant" height="28"></a><br>
-  <a href="https://github.com/seb5594/hass-ubpet_cat_litter_hub-integration/releases/tag/2026.12.17"><img src="https://img.shields.io/static/v1?label=integration%20version&amp;message=2026.12.17&amp;color=1877A5&amp;style=for-the-badge" alt="integration version" height="28"></a>
-  <a href="https://github.com/seb5594/hass-ubpet_cat_litter_hub-integration/releases"><img src="https://img.shields.io/github/downloads/seb5594/hass-ubpet_cat_litter_hub-integration/2026.12.17/total?label=downloads&amp;color=1877A5&amp;style=for-the-badge" alt="downloads" height="28"></a><br>
-  <a href="https://github.com/seb5594/hass-ubpet_cat_litter_hub-integration/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/seb5594/hass-ubpet_cat_litter_hub-integration/ci.yml?branch=main&amp;label=checks&amp;style=flat" alt="checks" height="20"></a>
-  <img src="https://img.shields.io/static/v1?label=tests&amp;message=185%20passed&amp;color=2F855A&amp;style=flat" alt="tests" height="20">
-  <a href="https://github.com/seb5594/hass-ubpet_cat_litter_hub-integration/issues"><img src="https://img.shields.io/github/issues/seb5594/hass-ubpet_cat_litter_hub-integration?label=issues&amp;style=flat" alt="issues" height="20"></a><br>
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=schedion&amp;repository=hass-ubpet_cat_litter_hub-integration&amp;category=integration"><img src="https://img.shields.io/static/v1?label=HACS%20%C2%B7%20Marketplace&amp;message=Add%20integration&amp;color=41BDF5&amp;logo=homeassistantcommunitystore&amp;logoColor=white&amp;style=for-the-badge" alt="HACS · Marketplace" height="28"></a>
+  <a href="https://github.com/schedion/hass-ubpet_cat_litter_hub-integration/actions/workflows/compat.yml"><img src="https://img.shields.io/static/v1?label=home%20assistant&amp;message=%E2%89%A5%202023.6.0&amp;color=1877A5&amp;style=for-the-badge" alt="home assistant" height="28"></a><br>
+  <a href="https://github.com/schedion/hass-ubpet_cat_litter_hub-integration/releases/latest"><img src="https://img.shields.io/github/v/release/schedion/hass-ubpet_cat_litter_hub-integration?color=1877A5&amp;style=for-the-badge" alt="latest integration release" height="28"></a>
+  <a href="https://github.com/schedion/hass-ubpet_cat_litter_hub-integration/releases"><img src="https://img.shields.io/github/downloads/schedion/hass-ubpet_cat_litter_hub-integration/latest/total?label=downloads&amp;color=1877A5&amp;style=for-the-badge" alt="downloads" height="28"></a><br>
+  <a href="https://github.com/schedion/hass-ubpet_cat_litter_hub-integration/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/schedion/hass-ubpet_cat_litter_hub-integration/ci.yml?branch=release%2Ffurrytail-activity-fix&amp;label=checks&amp;style=flat" alt="checks" height="20"></a>
+  <a href="https://github.com/schedion/hass-ubpet_cat_litter_hub-integration/issues"><img src="https://img.shields.io/github/issues/schedion/hass-ubpet_cat_litter_hub-integration?label=issues&amp;style=flat" alt="issues" height="20"></a><br>
   <a href="https://paypal.me/seb5594"><img src="https://img.shields.io/static/v1?label=Support&amp;message=PayPal&amp;color=0070BA&amp;logo=paypal&amp;logoColor=white&amp;style=for-the-badge" alt="PayPal" height="24"></a>
   <a href="https://buymeacoffee.com/seb5594"><img src="https://raw.githubusercontent.com/seb5594/Home-Assistant-Apps/473dc258f963096745aac327df54950eb9b59066/.github/assets/support-beer.svg" alt="Buy me a beer" height="24"></a><br>
-  <a href="https://github.com/seb5594/hass-ubpet_cat_litter_hub-integration#license"><img src="https://img.shields.io/github/license/seb5594/hass-ubpet_cat_litter_hub-integration?label=license&amp;style=flat" alt="license" height="20"></a>
+  <a href="https://github.com/schedion/hass-ubpet_cat_litter_hub-integration#license"><img src="https://img.shields.io/github/license/schedion/hass-ubpet_cat_litter_hub-integration?label=license&amp;style=flat" alt="license" height="20"></a>
 </p>
 <!-- header:end -->
 
@@ -23,7 +22,9 @@
 
 A Home Assistant integration for smart cat litter boxes that share the UBPet / AIRROBO cloud API: **UPET, UBPet, AIR PET, AIRROBO, Robotail and Meowant**. Several accounts, providers and account regions run side by side in one integration, each with its own connection.
 
-**Tested on a UBPet C20:** the maintainer successfully tested [`v2026.11.03.2`](https://github.com/seb5594/hass-ubpet_cat_litter_hub-integration/releases/tag/v2026.11.03.2) on real hardware. The automated compatibility checks use simulated cloud traffic. A hardware test of the replacement client in `2026.11.19.1` is pending. See [TESTING.md](docs/TESTING.md).
+[Install](#installation) · [Choose the right app and region](#setting-up-an-account) · [App keys explained](docs/APP_KEYS.md) · [Legacy FurryTail setup](docs/FURRYTAIL_LEGACY.md) · [Troubleshooting](#troubleshooting) · [Dashboard cards](#dashboard-cards)
+
+**Upstream hardware test:** the upstream maintainer reported a successful UBPet C20 test on [`v2026.11.03.2`](https://github.com/seb5594/hass-ubpet_cat_litter_hub-integration/releases/tag/v2026.11.03.2). Automated compatibility checks use simulated cloud traffic. Fork-specific behavior may need separate device testing; see [TESTING.md](docs/TESTING.md).
 
 ## What it does
 
@@ -42,16 +43,23 @@ A Home Assistant integration for smart cat litter boxes that share the UBPet / A
 
 ## Installation
 
-The known app signing keys are predefined and selected automatically for the chosen provider and region. Setup only needs the account details. Saved entry credentials are retained; the app signing key can be overridden in the account form. [App data and licensing scope](docs/APP_SCHLUESSEL.md).
+Known app profiles are selected automatically from the provider and region. Most users only enter their account details. If you need a custom profile, read [App IDs and signing keys](docs/APP_KEYS.md) before entering values. The repository also documents the [origin and licensing scope of bundled app data](docs/APP_SCHLUESSEL.md).
 
 Home Assistant Core **2023.6.0 or newer**, see [hacs.json](hacs.json). The state of the versions actually tested is described in [TESTING.md](docs/TESTING.md).
 
 1. Search for **Cat Litter Hub** in HACS (Home Assistant 2026.10 and older) or in
    **Settings → Marketplace** (2026.11 and newer), or use the *HACS · Marketplace* badge above.
-   If the search does not find it, add `https://github.com/seb5594/hass-ubpet_cat_litter_hub-integration`
-   as a custom repository (category **Integration**) in the same place first.
+   To install this fork, add `https://github.com/schedion/hass-ubpet_cat_litter_hub-integration`
+   as a custom repository (category **Integration**). For upstream, use
+   `https://github.com/seb5594/hass-ubpet_cat_litter_hub-integration` instead.
 2. Download **Cat Litter Hub** and restart Home Assistant.
 3. Under **Settings → Devices & services → Add integration**, search for **Cat Litter Hub** (the brands UPET, UBPet, AIRROBO, Robotail and Meowant find the entry as well).
+
+### Installing the `schedion` test fork
+
+Use this only if you want to test changes from the `schedion` fork. In HACS or Marketplace, add `https://github.com/schedion/hass-ubpet_cat_litter_hub-integration` as a custom repository with category **Integration**, then install or update **Cat Litter Hub**. Check the [latest fork release](https://github.com/schedion/hass-ubpet_cat_litter_hub-integration/releases/latest) for the current version. Restart Home Assistant after installing an update.
+
+The fork and the upstream integration use the same Home Assistant domain. Keep only one installed copy of Cat Litter Hub at a time; adding both repositories to HACS does not make the integrations safe to run side by side.
 
 ### Switching from the UPET integration or a fork
 
@@ -87,6 +95,17 @@ On the **selected server**, the first login does try the other known app profile
 Other UBTECH products on the same account (such as a robot vacuum) are recognised because the litter box service refuses them, and they are left out. They appear under `other_devices` in the diagnostics. Connection or server errors never hide a litter box.
 
 The vendor partly allows only one session per account. When another login takes the session over, the integration backs off with a growing delay and also pauses REST logins. A separate account shared by the owner can help; some settings still require owner rights.
+
+## Troubleshooting
+
+| What you see | What to check |
+| --- | --- |
+| The server says the account is unknown | Confirm the app used to create the account and its server region. A correct country does not compensate for the wrong app or region. |
+| Some optional sensors show `unknown` | The cloud API may omit that field or history may not contain a matching event. A button entity showing `unknown` while idle is normal. |
+| Visit activity stays empty for a legacy FurryTail account | Update to the latest `schedion` test fork release, restart Home Assistant, and allow the next refresh. If it remains empty, download integration diagnostics and check that identifiers are redacted before sharing them. |
+| Login works but controls are unavailable | Check that MQTT is enabled in the integration options and that the device is online. |
+
+For a legacy FurryTail account, follow the [dedicated setup notes](docs/FURRYTAIL_LEGACY.md). They describe one working U.S. account and do not publish its app signing key.
 
 ## Dashboard cards
 
@@ -145,14 +164,12 @@ Recommended topics:
 
 ## Origin and license status
 
-The earlier blanket MIT statement for `2026.11.09.1` was not supported for remaining upstream-derived code. The `2026.11.19.1` candidate replaces the implementations identified in the HACS review and records the installable distribution. The [MIT License](LICENSE) covers the project implementation and original artwork in this source snapshot; it does not retroactively relicense older archives. [PROVENANCE.md](docs/PROVENANCE.md) describes the rewrite and its review limits. The HACS submission remains a draft.
+The earlier blanket MIT statement for `2026.11.09.1` was not supported for remaining upstream-derived code. The `2026.11.19.1` candidate replaces the implementations identified in the HACS review and records the installable distribution. The [MIT License](LICENSE) covers the project implementation and original artwork in this source snapshot; it does not retroactively relicense older archives. [PROVENANCE.md](docs/PROVENANCE.md) describes the rewrite and its review limits. The upstream HACS submission remains a draft; this fork publishes test releases for custom-repository installs and is not the upstream listing.
 
-<!-- support:begin (generated, shared text) -->
+<!-- support:begin -->
 ## Say thanks ☕
 
-I spend a lot of my free time building these projects because I genuinely enjoy turning new Home Assistant ideas into something useful and sharing them with the community. Many of the smart home gadgets I buy end up here sooner or later – preferably local and cloud-free! As much as I enjoy it, there is still a lot of time and work behind each project.
-
-If you like one of my projects or it makes your everyday life a little easier, a GitHub star ⭐, feedback or a hot drink for my next sleepless night would mean a lot to me. Every bit of support keeps me motivated to bring more ideas to life!
+This fork builds on the work of the upstream maintainer, [seb5594](https://github.com/seb5594). If you would like to support the upstream project, you can use the links below.
 
 [![PayPal](https://img.shields.io/static/v1?label=Support&message=PayPal&color=0070BA&logo=paypal&logoColor=white&style=for-the-badge)](https://paypal.me/seb5594) [![Buy me a beer](https://raw.githubusercontent.com/seb5594/Home-Assistant-Apps/473dc258f963096745aac327df54950eb9b59066/.github/assets/support-beer.svg)](https://buymeacoffee.com/seb5594)
 <!-- support:end -->
