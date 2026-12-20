@@ -1,0 +1,41 @@
+name: Marketplace release
+
+on:
+  push:
+    tags:
+      - '2026.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Verify release version and build Marketplace ZIP
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          version = json.loads(
+              Path("custom_components/ubpet_cat_litter_hub/manifest.json").read_text(encoding="utf-8")
+          )["version"]
+          tag = os.environ["GITHUB_REF_NAME"]
+          if version != tag:
+              raise SystemExit(f"Tag {tag} does not match manifest version {version}")
+          PY
+          cd custom_components/ubpet_cat_litter_hub
+          zip -qr "$GITHUB_WORKSPACE/ubpet_cat_litter_hub.zip" .
+
+      - name: Publish release with Marketplace ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$GITHUB_WORKSPACE/ubpet_cat_litter_hub.zip" \
+            --title "$GITHUB_REF_NAME" \
+            --notes "Fork test release for Home Assistant Marketplace installation."
