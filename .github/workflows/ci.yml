@@ -2,10 +2,9 @@ name: Home Assistant CI
 
 on:
   push:
-    branches: [main, dev]
-    tags: ['[0-9]*']
+    branches: [dev]
   pull_request:
-  workflow_dispatch:
+    branches: [dev]
 
 permissions:
   contents: read
