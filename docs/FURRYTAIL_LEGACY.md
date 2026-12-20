@@ -4,7 +4,7 @@ This guide records one working custom profile for the older FurryTail app that u
 
 ## Home Assistant fields
 
-After the custom app fields from [PR #18](https://github.com/seb5594/hass-ubpet_cat_litter_hub-integration/pull/18) are available, use these values for the tested account:
+The current fork release exposes the custom app fields directly in the setup form; no Advanced Mode switch is required. Use these values for the tested account:
 
 | Field | Value |
 | --- | --- |
@@ -15,7 +15,7 @@ After the custom app fields from [PR #18](https://github.com/seb5594/hass-ubpet_
 | Product | `97001`, selected by the AIR PET provider profile |
 | Custom app area code | Leave blank for the tested account |
 
-Enter the email address or phone number and password used by the same legacy FurryTail app account. The custom App ID and app signing key belong to the app profile, not to the litter box label or Wi-Fi credentials. Enter locally supplied values in the custom fields; this repository does not publish the FurryTail App ID or signing key.
+Enter the email address or phone number and password used by the same legacy FurryTail app account. The custom App ID and signing key belong to the app profile, not to the litter box label or Wi-Fi credentials. This repository does not publish the FurryTail App ID or signing key. See [App IDs and signing keys](APP_KEYS.md) for guidance on custom profiles and keeping values private.
 
 ## Finding the app profile
 
