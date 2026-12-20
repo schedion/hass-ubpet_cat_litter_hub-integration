@@ -9,7 +9,13 @@ from __future__ import annotations
 from collections.abc import Mapping
 from datetime import datetime, timezone
 
-from .box_config import empty_waste_bin_reminder_config, mask_days, mask_preset, reminder_mask, seconds_to_minutes
+from .box_config import (
+    empty_waste_bin_reminder_config,
+    empty_waste_bin_reminder_days,
+    mask_days,
+    reminder_mask,
+    seconds_to_minutes,
+)
 from .history import remaining_uses, timestamp, waste_full
 
 BOX_FIELDS = {
@@ -108,8 +114,7 @@ def box_reading(key, box, *, rest_at=None, mqtt_at=None):
         presence = at_path(box, "mqtt_state", "cat_inside")
         return {True: "inside", False: "away"}.get(presence)
     if key == "empty_waste_bin_reminder_days":
-        reminder = empty_waste_bin_reminder_config(at_path(box, "config") or {})
-        return mask_preset(reminder_mask(reminder)) if reminder is not None else None
+        return empty_waste_bin_reminder_days(at_path(box, "config") or {})
     if key == "scheduled_cleans":
         jobs = at_path(box, "config", "taskConfigList")
         return sum(at_path(job, "openSwitch") == 1 for job in jobs) if isinstance(jobs, list) else None
