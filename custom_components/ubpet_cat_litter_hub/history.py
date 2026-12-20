@@ -88,7 +88,13 @@ class History:
         for record in records:
             if not isinstance(record, dict):
                 continue
-            at = timestamp(record.get("eventTime")) or timestamp(record.get("timeStr"))
+            at = timestamp(record.get("eventTime"))
+            # Some device records expose eventTime eight hours ahead of their
+            # timeStr value. timeStr is the vendor's UTC+8 wall clock, so use
+            # it when eventTime would place an otherwise recent event in the
+            # future instead of rejecting the record as invalid.
+            if at is None or at > now + timedelta(minutes=5):
+                at = timestamp(record.get("timeStr"))
             if at is None or at > now + timedelta(minutes=5):
                 continue
             identity = str(
@@ -111,7 +117,15 @@ class History:
                 emitted.append(event)
             duration = number(record.get("costTime"))
             cat_id = record.get("catInfoId")
-            if kind == "cat_records" and event_type == EVENT_CAT_VISIT and duration is not None and duration > 0:
+            # The legacy AIRROBO records observed for FurryTail use eventType
+            # 21 for completed cat visits (including duration and weight).
+            # Other devices may use eventType 3 for the same visit record.
+            if (
+                kind == "cat_records"
+                and event_type in (EVENT_CAT_VISIT, EVENT_WEIGHT_RECORDED)
+                and duration is not None
+                and duration > 0
+            ):
                 item = {
                     "at": at.isoformat(),
                     "duration_seconds": duration,
