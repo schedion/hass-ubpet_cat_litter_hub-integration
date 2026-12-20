@@ -29,7 +29,8 @@
           "password": "パスワード",
           "app_key": "App signing key",
           "app_id": "アプリID（詳細）",
-          "server_url": "サーバーのURL（詳細）"
+          "server_url": "サーバーのURL（詳細）",
+          "area_code": "Custom app area code (optional; leave blank if the app omits it)"
         }
       }
     },

@@ -29,7 +29,8 @@
           "password": "Lösenord",
           "app_key": "App signing key",
           "app_id": "App-ID (avancerat)",
-          "server_url": "Server-URL (avancerat)"
+          "server_url": "Server-URL (avancerat)",
+          "area_code": "Custom app area code (optional; leave blank if the app omits it)"
         }
       }
     },

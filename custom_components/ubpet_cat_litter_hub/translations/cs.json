@@ -29,7 +29,8 @@
           "password": "Heslo",
           "app_key": "App signing key",
           "app_id": "ID aplikace (pokročilé)",
-          "server_url": "URL serveru (pokročilé)"
+          "server_url": "URL serveru (pokročilé)",
+          "area_code": "Custom app area code (optional; leave blank if the app omits it)"
         }
       }
     },

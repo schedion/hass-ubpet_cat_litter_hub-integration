@@ -29,7 +29,8 @@
           "password": "Пароль",
           "app_key": "App signing key",
           "app_id": "ID приложения (дополнительно)",
-          "server_url": "URL сервера (дополнительно)"
+          "server_url": "URL сервера (дополнительно)",
+          "area_code": "Custom app area code (optional; leave blank if the app omits it)"
         }
       }
     },

@@ -29,7 +29,8 @@
           "password": "密码",
           "app_key": "App signing key",
           "app_id": "应用 ID（高级）",
-          "server_url": "服务器 URL（高级）"
+          "server_url": "服务器 URL（高级）",
+          "area_code": "Custom app area code (optional; leave blank if the app omits it)"
         }
       }
     },

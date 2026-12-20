@@ -29,7 +29,8 @@
           "password": "Parola",
           "app_key": "App signing key",
           "app_id": "Uygulama Kimliği (gelişmiş)",
-          "server_url": "Sunucu URL'si (gelişmiş)"
+          "server_url": "Sunucu URL'si (gelişmiş)",
+          "area_code": "Custom app area code (optional; leave blank if the app omits it)"
         }
       }
     },

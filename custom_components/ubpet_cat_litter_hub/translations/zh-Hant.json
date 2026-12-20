@@ -29,7 +29,8 @@
           "password": "密碼",
           "app_key": "App signing key",
           "app_id": "應用程式 ID（進階）",
-          "server_url": "伺服器網址（進階）"
+          "server_url": "伺服器網址（進階）",
+          "area_code": "Custom app area code (optional; leave blank if the app omits it)"
         }
       }
     },
