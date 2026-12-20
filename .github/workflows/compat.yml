@@ -2,13 +2,11 @@ name: Compatibility
 
 on:
   push:
-    branches: [main, dev]
+    branches: [dev]
     paths: ['custom_components/**', '.github/ha_tests/**', 'tests_ha/**', '.github/tests/**', '.github/tests_support/**', 'tests/**', '.github/workflows/compat.yml', '.github/ha-compatibility.json', 'hacs.json']
   pull_request:
+    branches: [dev]
     paths: ['custom_components/**', '.github/ha_tests/**', 'tests_ha/**', '.github/tests/**', '.github/tests_support/**', 'tests/**', '.github/workflows/compat.yml', '.github/ha-compatibility.json', 'hacs.json']
-  schedule:
-    - cron: '41 5 * * *' # Daily: discover new stable and alpha/beta/RC packages from PyPI.
-  workflow_dispatch:
 
 permissions:
   contents: read
