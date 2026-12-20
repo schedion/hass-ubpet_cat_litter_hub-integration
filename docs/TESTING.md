@@ -38,7 +38,7 @@ Please provide model, firmware, app name, chosen provider, server region, accoun
 
 ## Automated checks
 
-The regular suite is in `.github/tests`, and the tests with real Home Assistant classes are in `.github/ha_tests`. The [Compatibility workflow](https://github.com/seb5594/hass-ubpet_cat_litter_hub-integration/actions/workflows/compat.yml) records the Home Assistant Core versions tested for each commit. The tests cover entity setup and adoption of old entries with real registries, using simulated cloud traffic. The adoption tests need the plugin `pytest-homeassistant-custom-component` and are skipped without it. The minimum declared version is `2023.6.0`.
+The regular suite is in `.github/tests`, and the tests with real Home Assistant classes are in `.github/ha_tests`. The [Home Assistant tests workflow](https://github.com/schedion/hass-ubpet_cat_litter_hub-integration/actions/workflows/compat.yml) runs the HA tests against the current `pytest-homeassistant-custom-component` runtime. It does not establish a historical compatibility matrix. The tests cover entity setup and adoption of old entries with real registries, using simulated cloud traffic. The minimum declared version is `2023.6.0`.
 
 ```bash
 python -m pytest -c .github/dev/pyproject.toml --rootdir . .github/tests .github/ha_tests

@@ -29,7 +29,8 @@
           "password": "Password",
           "app_key": "App signing key",
           "app_id": "ID app (avanzato)",
-          "server_url": "URL del server (avanzato)"
+          "server_url": "URL del server (avanzato)",
+          "area_code": "Custom app area code (optional; leave blank if the app omits it)"
         }
       }
     },

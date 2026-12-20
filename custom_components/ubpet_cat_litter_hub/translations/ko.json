@@ -29,7 +29,8 @@
           "password": "비밀번호",
           "app_key": "App signing key",
           "app_id": "앱 ID (고급)",
-          "server_url": "서버 URL (고급)"
+          "server_url": "서버 URL (고급)",
+          "area_code": "Custom app area code (optional; leave blank if the app omits it)"
         }
       }
     },

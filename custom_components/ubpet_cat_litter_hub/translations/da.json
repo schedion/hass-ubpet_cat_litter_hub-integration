@@ -29,7 +29,8 @@
           "password": "Adgangskode",
           "app_key": "App signing key",
           "app_id": "App-ID (avanceret)",
-          "server_url": "Server-URL (avanceret)"
+          "server_url": "Server-URL (avanceret)",
+          "area_code": "Custom app area code (optional; leave blank if the app omits it)"
         }
       }
     },

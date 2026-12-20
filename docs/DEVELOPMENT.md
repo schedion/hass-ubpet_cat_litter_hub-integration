@@ -39,11 +39,10 @@ Auswertungen für Besuche, Reinigungen und Gewichte stammen aus gespeicherten He
 ## Tests und Paketprüfung
 
 ```bash
-# Run project tests without vendor credentials.
+# Run the same offline checks as the public CI workflow.
 python -m pip install -r .github/dev/requirements-dev.txt
 python -m pytest -c .github/dev/pyproject.toml --rootdir . .github/tests
 python .github/checks/project.py
-python tools/provenance.py check
 ```
 
-Mit echtem Core zusätzlich `.github/ha_tests` ausführen. Vollständige Setup- und Registry-Tests benötigen die passende HA-Testbibliothek und werden im vorhandenen Compatibility-Workflow ausgeführt. Core 2023.6.0 bleibt das deklarierte Minimum. Die bestehende private Engine wird anhand des Pins in den Workflow-Dateien wiederverwendet.
+The public CI workflow runs these checks without vendor credentials or private repositories. `python tools/provenance.py check` is a separate maintainer check after the distribution inventory has been deliberately refreshed; it is not run automatically. The Home Assistant tests in `.github/ha_tests` run separately using the current `pytest-homeassistant-custom-component` runtime. That job checks current Home Assistant behavior; it is not a full historical compatibility matrix. Core 2023.6.0 remains the declared minimum.

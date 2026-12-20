@@ -29,7 +29,8 @@
           "password": "Passwort",
           "app_key": "App-Signaturschlüssel",
           "app_id": "App-ID (erweitert)",
-          "server_url": "Server-URL (erweitert)"
+          "server_url": "Server-URL (erweitert)",
+          "area_code": "Custom app area code (optional; leave blank if the app omits it)"
         }
       }
     },
