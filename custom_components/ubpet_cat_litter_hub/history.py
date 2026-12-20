@@ -104,28 +104,37 @@ class History:
             )
             valid.append((at, identity, record))
         for at, identity, record in sorted(valid, key=lambda r: (r[0], r[1])):
-            if identity in seen:
-                continue
-            seen.add(identity)
+            already_seen = identity in seen
             event_type = number(record.get("eventType"))
-            event = {**record, "serial_number": serial, "timestamp": at.isoformat()}
-            if event_type in BOX_EVENT_NAMES:
-                event["event_name"] = BOX_EVENT_NAMES[event_type]
-            if kind == "device_records" and event_type == EVENT_CLEAN_FINISHED:
-                self._record_cleaning(serial, at)
-            if not new_stream:
-                emitted.append(event)
             duration = number(record.get("costTime"))
-            cat_id = record.get("catInfoId")
-            # The legacy AIRROBO records observed for FurryTail use eventType
-            # 21 for completed cat visits (including duration and weight).
-            # Other devices may use eventType 3 for the same visit record.
-            if (
+            is_visit = (
                 kind == "cat_records"
                 and event_type in (EVENT_CAT_VISIT, EVENT_WEIGHT_RECORDED)
                 and duration is not None
                 and duration > 0
-            ):
+            )
+            # Older releases marked FurryTail eventType 21 records as seen
+            # before recognizing them as visits. Reprocess those records to
+            # backfill stored analytics after an upgrade, without replaying
+            # the visit event on Home Assistant's event bus.
+            if already_seen and not is_visit:
+                continue
+            if not already_seen:
+                seen.add(identity)
+            event = {**record, "serial_number": serial, "timestamp": at.isoformat()}
+            if is_visit:
+                event["event_name"] = "cat_visit"
+            elif event_type in BOX_EVENT_NAMES:
+                event["event_name"] = BOX_EVENT_NAMES[event_type]
+            if kind == "device_records" and event_type == EVENT_CLEAN_FINISHED:
+                self._record_cleaning(serial, at)
+            if not new_stream and not already_seen:
+                emitted.append(event)
+            cat_id = record.get("catInfoId")
+            # The legacy AIRROBO records observed for FurryTail use eventType
+            # 21 for completed cat visits (including duration and weight).
+            # Other devices may use eventType 3 for the same visit record.
+            if is_visit:
                 item = {
                     "at": at.isoformat(),
                     "duration_seconds": duration,
