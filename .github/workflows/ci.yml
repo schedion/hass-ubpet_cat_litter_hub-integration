@@ -2,17 +2,9 @@ name: Home Assistant CI
 
 on:
   push:
-    branches: [main, dev]
-    tags: ['[0-9]*']
+    branches: [dev]
   pull_request:
-  schedule:
-    - cron: '23 4 * * 1' # Weekly: refreshes badge metrics and README values.
-  workflow_dispatch:
-    inputs:
-      draft:
-        description: Create the release as a draft for review
-        type: boolean
-        default: false
+    branches: [dev]
 
 permissions:
   actions: read # Lets the README refresh see whether the workflow has run.
